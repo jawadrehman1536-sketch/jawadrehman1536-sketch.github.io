@@ -306,6 +306,8 @@ form.inquiry .btn{background:var(--ink);color:#fff}form.inquiry .btn:hover{backg
 /* message button and box, in reach on every page, below the drawing viewer */
 .wa{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:30;background:#0E7A3F;color:#fff;font:600 16px/1 var(--body);text-decoration:none;padding:15px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(20,23,26,.28)}
 .wa:hover{background:#0A5E30}
+form.inquiry .wa-send{background:#0E7A3F}form.inquiry .wa-send:hover{background:#0A5E30;color:#fff}
+.chat .actions{gap:10px}.chat .actions .btn{flex:1 1 150px;padding:15px 12px}
 .chat{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:50;width:min(380px,calc(100vw - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;background:#fff;color:var(--ink);border-radius:8px;box-shadow:0 18px 50px rgba(20,23,26,.34)}
 .chat-top{display:flex;justify-content:space-between;align-items:center;background:var(--asphalt);color:#fff;padding:8px 8px 8px 20px;font-size:18px}.chat-top b{font-weight:600}
 .chat-x{font:400 28px/1 var(--body);width:44px;height:44px;background:transparent;color:#fff;border:0;border-radius:var(--r);cursor:pointer}.chat-x:hover{background:#39424A}

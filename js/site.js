@@ -172,6 +172,13 @@
     chat.addEventListener('keydown', (e) => { if (e.key === 'Escape') show(false); });
   }
 
+  // "Send on WhatsApp": carries over what is already typed; the visitor presses send in WhatsApp
+  $$('a[data-wa]').forEach((a) => a.addEventListener('click', () => {
+    const d = new FormData(a.closest('form')), v = (k) => String(d.get(k) || '').trim();
+    const text = [a.dataset.wa, v('message'), v('message') && v('service') && 'Subject: ' + v('service'), v('name') && 'Name: ' + v('name')].filter(Boolean).join('\n');
+    a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent(text);
+  }));
+
   // GitHub version: FormSubmit passes the message to the mailbox. Shown only once this handler is ready.
   $$('form.inquiry[data-endpoint]').forEach(f => {
     const msg = $('.form-msg', f);
