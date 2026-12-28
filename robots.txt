@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jawadrehman.work.gd/sitemap.xml
