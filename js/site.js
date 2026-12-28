@@ -161,17 +161,54 @@
     });
   });
 
-  // inquiry form: submit with fetch, fall back to normal POST
-  $$('form.inquiry:not(.direct)').forEach(f => f.addEventListener('submit', async e => {
-    e.preventDefault();
-    const msg = $('.form-msg', f), btn = $('button[type=submit]', f);
-    msg.className = 'form-msg'; btn.disabled = true;
-    try {
-      const r = await fetch(f.action, { method: 'POST', body: new URLSearchParams(new FormData(f)), headers: { Accept: 'application/json' } });
-      const j = await r.json().catch(() => ({}));
-      if (r.ok) { msg.textContent = 'Message sent. You will get a reply by email.'; msg.classList.add('ok'); f.reset(); }
-      else { msg.textContent = j.error || 'The message was not sent. Check the fields and try again.'; msg.classList.add('err'); }
-    } catch { msg.textContent = 'The message was not sent because the server could not be reached. Try again in a minute.'; msg.classList.add('err'); }
-    btn.disabled = false;
-  }));
+  // Only show automatic forms once their submit handler is ready.
+  $$('form.inquiry[data-endpoint]').forEach(f => {
+    const msg = $('.form-msg', f);
+    const btn = $('button[type=submit]', f);
+    const label = btn.textContent;
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (btn.disabled) return;
+      const data = new FormData(f);
+      data.set('_url', location.origin + location.pathname);
+      msg.className = 'form-msg err';
+      if (data.get('_honey') || !data.get('name').trim() || data.get('message').trim().length < 10) {
+        msg.textContent = 'Please enter your name and at least 10 characters in your message.';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      msg.className = 'form-msg';
+      msg.textContent = '';
+      const controller = new AbortController();
+      const slow = setTimeout(() => {
+        btn.textContent = 'Still sending…';
+        msg.className = 'form-note';
+        msg.textContent = 'Please keep this page open while we confirm your submission.';
+      }, 6500);
+      const timer = setTimeout(() => controller.abort(), 115000);
+      try {
+        const response = await fetch(f.dataset.endpoint, {
+          method: 'POST', body: new URLSearchParams(data), headers: { Accept: 'application/json' },
+          signal: controller.signal, credentials: 'omit'
+        });
+        const result = await response.json();
+        if (!response.ok || String(result.success) !== 'true' || /activat|confirm your email/i.test(result.message || '')) {
+          throw new Error('Delivery unconfirmed');
+        }
+        msg.className = 'form-msg ok';
+        msg.textContent = 'Thank you. Your message was submitted. I’ll reply by email.';
+        f.reset();
+      } catch {
+        msg.className = 'form-msg err';
+        msg.textContent = 'We couldn’t confirm delivery. Your message is still here. Please try again or use the email link below.';
+      } finally {
+        clearTimeout(slow);
+        clearTimeout(timer);
+        btn.disabled = false;
+        btn.textContent = label;
+      }
+    });
+    f.hidden = false;
+  });
 })();
