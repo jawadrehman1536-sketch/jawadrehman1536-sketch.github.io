@@ -208,6 +208,7 @@ ul,ol{margin:0;padding:0}
 .sheets img{width:100%;height:100%;object-fit:contain}
 .sheets .fill img{object-fit:cover}
 figcaption{font-size:15px;line-height:1.45;padding-top:12px;color:var(--ink)}figcaption a{display:block;color:var(--soft);font-size:var(--small);margin-top:2px}
+.quote{margin:34px 0 0;padding:0}.quote p{font-size:clamp(20px,1.8vw,25px);line-height:1.4;letter-spacing:-.012em;margin:0 0 10px}.quote cite{font-style:normal;color:var(--soft);font-size:15px}
 .cert{margin:0}.cert button{all:unset;cursor:zoom-in;display:block;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}.cert button:hover{border-color:var(--ink)}.cert button:focus-visible{outline:3px solid #1B6FD0;outline-offset:3px}.cert img{width:100%}
 .prose .facts+h2{margin-top:44px}.prose p+h2{margin-top:40px}
 .sheets.n1{grid-template-columns:minmax(0,820px)}.sheets.n2,.sheets.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
