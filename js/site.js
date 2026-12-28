@@ -149,8 +149,20 @@
     stage.addEventListener('wheel', e => { if (e.ctrlKey) { e.preventDefault(); setZ(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); } }, { passive: false });
   }
 
+  // GitHub version: put the message into WhatsApp or the mail app; the visitor sends it
+  $$('form.direct').forEach(f => {
+    f.hidden = false; f.parentElement.querySelector('.direct-links').hidden = true;
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const d = new FormData(f), by = e.submitter ? e.submitter.value : f.dataset.wa ? 'wa' : 'mail';
+      const text = [f.dataset.hello, 'Name: ' + d.get('name'), d.get('service') && 'Subject: ' + d.get('service'), '', d.get('message')].filter(x => x !== null && x !== undefined && x !== false).join('\n');
+      location.href = by === 'wa' ? 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(text)
+        : 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent(d.get('service') || 'Inquiry') + '&body=' + encodeURIComponent(text);
+    });
+  });
+
   // inquiry form: submit with fetch, fall back to normal POST
-  $$('form.inquiry').forEach(f => f.addEventListener('submit', async e => {
+  $$('form.inquiry:not(.direct)').forEach(f => f.addEventListener('submit', async e => {
     e.preventDefault();
     const msg = $('.form-msg', f), btn = $('button[type=submit]', f);
     msg.className = 'form-msg'; btn.disabled = true;
