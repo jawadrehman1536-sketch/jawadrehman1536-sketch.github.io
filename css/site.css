@@ -94,14 +94,16 @@ ul,ol{margin:0;padding:0}
 @media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
 
 /* who, for whom, how much */
-.intro-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px clamp(40px,8vw,128px);align-items:start}
+.intro-top{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:40px clamp(40px,8vw,128px);align-items:center}
+.portrait{width:100%;border-radius:var(--r)}.prose .facts{margin-top:30px}
+.glance{display:flex;gap:22px;align-items:center;margin-bottom:26px}.glance img{width:116px;border-radius:var(--r)}.glance h2{margin-bottom:8px}.glance p{margin:0;color:var(--soft)}
 .statement{font-size:clamp(22px,2.3vw,31px);line-height:1.36;letter-spacing:-.016em;margin:0;max-width:32em}
-.for h2{font:400 16px/1.5 var(--body);letter-spacing:0;color:var(--soft);margin-bottom:8px}.for ul{list-style:none;margin-bottom:24px}
+.for{margin-top:clamp(32px,3.6vw,52px)}.for h2{font:400 16px/1.5 var(--body);letter-spacing:0;color:var(--soft);margin-bottom:8px}.for ul{list-style:none;margin-bottom:24px}
 .for li{font-weight:500;font-size:18px;line-height:1.4;padding:9px 0}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px var(--gap);margin:clamp(48px,6vw,88px) 0 0}
 .nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding-top:20px;border-top:1px solid var(--ink)}
 .nums dt{color:var(--soft);font-size:16px;line-height:1.45;max-width:24ch}.nums dd{margin:0 0 8px;font:500 clamp(34px,4.1vw,58px)/1.05 var(--head);letter-spacing:-.036em;white-space:nowrap}
-@media(max-width:900px){.intro-top{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.intro-top{grid-template-columns:minmax(0,1fr)}.portrait{max-width:460px}.nums{grid-template-columns:1fr 1fr}}
 
 /* heading on the left, list on the right */
 .side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:36px clamp(40px,6vw,96px);align-items:start}
