@@ -51,8 +51,9 @@
 
   // hero: the site list switches the footage; each clip plays once, then the next one starts
   $$('[data-hero]').forEach((hero) => {
+    if (navigator.connection && navigator.connection.saveData) { const q = $('.hero-video', hero); q.autoplay = false; q.pause(); }
     const v = $('.hero-video', hero), list = $$('button[data-src]', hero), pause = $('.hero-pause', hero);
-    let cur = 0, user = still, seen = true;
+    let cur = 0, user = still || Boolean(navigator.connection && navigator.connection.saveData), seen = true; // data saver: the visitor starts the film
     const label = () => { pause.textContent = v.paused ? 'Play' : 'Pause'; pause.setAttribute('aria-pressed', String(v.paused)); };
     const play = () => v.play().catch(() => {});
     const go = (i, start) => {
@@ -175,7 +176,7 @@
   // "Send on WhatsApp": carries over what is already typed; the visitor presses send in WhatsApp
   $$('a[data-wa]').forEach((a) => a.addEventListener('click', () => {
     const d = new FormData(a.closest('form')), v = (k) => String(d.get(k) || '').trim();
-    const text = [a.dataset.wa, v('message'), v('message') && v('service') && 'Subject: ' + v('service'), v('name') && 'Name: ' + v('name')].filter(Boolean).join('\n');
+    const text = [a.dataset.wa, v('message'), v('message') && v('service') && 'Subject: ' + v('service'), v('drawings_link') && 'Drawings: ' + v('drawings_link'), v('name') && 'Name: ' + v('name')].filter(Boolean).join('\n');
     a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent(text);
   }));
 
