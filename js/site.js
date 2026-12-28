@@ -158,6 +158,20 @@
     stage.addEventListener('wheel', e => { if (e.ctrlKey) { e.preventDefault(); setZ(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); } }, { passive: false });
   }
 
+  // message box: the round button opens it on the page
+  const chat = $('#chat'), open = $('.wa');
+  if (chat && open) {
+    open.setAttribute('role', 'button'); open.setAttribute('aria-expanded', 'false'); open.setAttribute('aria-controls', 'chat');
+    const show = (on) => {
+      chat.hidden = !on; open.hidden = on; open.setAttribute('aria-expanded', String(on));
+      (on ? $('input[name=name]', chat) : open).focus();
+    };
+    open.addEventListener('click', (e) => { e.preventDefault(); show(true); });
+    open.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); show(true); } });
+    $('.chat-x', chat).addEventListener('click', () => show(false));
+    chat.addEventListener('keydown', (e) => { if (e.key === 'Escape') show(false); });
+  }
+
   // GitHub version: FormSubmit passes the message to the mailbox. Shown only once this handler is ready.
   $$('form.inquiry[data-endpoint]').forEach(f => {
     const msg = $('.form-msg', f);
@@ -168,6 +182,8 @@
       if (btn.disabled) return;
       const data = new FormData(f);
       data.set('_url', location.origin + location.pathname);
+      const reply = (data.get('reply_to') || '').trim();
+      if (reply.includes('@')) data.set('email', reply); // lets the owner press Reply
       msg.className = 'form-msg err';
       if (data.get('_honey') || !data.get('name').trim() || data.get('message').trim().length < 10) {
         msg.textContent = 'Please enter your name and at least 10 characters in your message.';
@@ -194,7 +210,7 @@
           throw new Error('Delivery unconfirmed');
         }
         msg.className = 'form-msg ok';
-        msg.textContent = 'Thank you. Your message was submitted. I’ll reply by email.';
+        msg.textContent = f.dataset.done || 'Thank you. Your message was submitted. I’ll reply by email.';
         f.reset();
       } catch {
         msg.className = 'form-msg err';

@@ -303,7 +303,11 @@ form.inquiry .btn{background:var(--ink);color:#fff}form.inquiry .btn:hover{backg
 .site-foot a{color:#fff;text-decoration:none}.site-foot a:hover{text-decoration:underline;text-decoration-color:var(--yel);text-decoration-thickness:2px}
 .site-foot ul{list-style:none;display:grid;gap:8px;align-content:start}
 @media(max-width:860px){.site-foot .wrap{grid-template-columns:1fr 1fr}.site-foot .wrap>:first-child{grid-column:1/-1}}
-/* WhatsApp stays in reach on every page, below the menu and the drawing viewer */
+/* message button and box, in reach on every page, below the drawing viewer */
 .wa{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:30;background:#0E7A3F;color:#fff;font:600 16px/1 var(--body);text-decoration:none;padding:15px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(20,23,26,.28)}
 .wa:hover{background:#0A5E30}
-@media print{.wa,.site-head,.site-foot,.close,.hero-sites{display:none}.page-head,.sec.night{background:#fff;color:#000}}
+.chat{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:50;width:min(380px,calc(100vw - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;background:#fff;color:var(--ink);border-radius:8px;box-shadow:0 18px 50px rgba(20,23,26,.34)}
+.chat-top{display:flex;justify-content:space-between;align-items:center;background:var(--asphalt);color:#fff;padding:8px 8px 8px 20px;font-size:18px}.chat-top b{font-weight:600}
+.chat-x{font:400 28px/1 var(--body);width:44px;height:44px;background:transparent;color:#fff;border:0;border-radius:var(--r);cursor:pointer}.chat-x:hover{background:#39424A}
+.chat form.inquiry{padding:18px 20px 20px;gap:14px}.chat form.inquiry textarea{min-height:104px}.chat .form-msg:empty{display:none}
+@media print{.wa,.chat,.site-head,.site-foot,.close,.hero-sites{display:none}.page-head,.sec.night{background:#fff;color:#000}}
