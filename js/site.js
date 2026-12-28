@@ -76,6 +76,15 @@
     }, { threshold: 0.15 }).observe(hero);
   });
 
+  // project film: plays only while on screen, with its own pause button
+  $$('[data-film]').forEach((box) => {
+    const v = $('video', box), b = $('button', box); let user = still;
+    const label = () => { b.textContent = v.paused ? 'Play' : 'Pause'; };
+    b.hidden = false; v.addEventListener('play', label); v.addEventListener('pause', label);
+    b.addEventListener('click', () => { user = !v.paused; if (v.paused) v.play().catch(() => {}); else v.pause(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (user) return; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.35 }).observe(box);
+  });
+
   // workbook tabs (all sheets stay visible without JavaScript); #id opens its sheet
   document.documentElement.classList.add('js');
   $$('[data-tabs]').forEach((x) => {
@@ -149,19 +158,7 @@
     stage.addEventListener('wheel', e => { if (e.ctrlKey) { e.preventDefault(); setZ(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); } }, { passive: false });
   }
 
-  // GitHub version: put the message into WhatsApp or the mail app; the visitor sends it
-  $$('form.direct').forEach(f => {
-    f.hidden = false; f.parentElement.querySelector('.direct-links').hidden = true;
-    f.addEventListener('submit', e => {
-      e.preventDefault();
-      const d = new FormData(f), by = e.submitter ? e.submitter.value : f.dataset.wa ? 'wa' : 'mail';
-      const text = [f.dataset.hello, 'Name: ' + d.get('name'), d.get('service') && 'Subject: ' + d.get('service'), '', d.get('message')].filter(x => x !== null && x !== undefined && x !== false).join('\n');
-      location.href = by === 'wa' ? 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(text)
-        : 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent(d.get('service') || 'Inquiry') + '&body=' + encodeURIComponent(text);
-    });
-  });
-
-  // Only show automatic forms once their submit handler is ready.
+  // GitHub version: FormSubmit passes the message to the mailbox. Shown only once this handler is ready.
   $$('form.inquiry[data-endpoint]').forEach(f => {
     const msg = $('.form-msg', f);
     const btn = $('button[type=submit]', f);
@@ -211,4 +208,18 @@
     });
     f.hidden = false;
   });
+
+  // inquiry form: submit with fetch, fall back to normal POST
+  $$('form.inquiry:not([data-endpoint])').forEach(f => f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('.form-msg', f), btn = $('button[type=submit]', f);
+    msg.className = 'form-msg'; btn.disabled = true;
+    try {
+      const r = await fetch(f.action, { method: 'POST', body: new URLSearchParams(new FormData(f)), headers: { Accept: 'application/json' } });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) { msg.textContent = 'Message sent. You will get a reply by email.'; msg.classList.add('ok'); f.reset(); }
+      else { msg.textContent = j.error || 'The message was not sent. Check the fields and try again.'; msg.classList.add('err'); }
+    } catch { msg.textContent = 'The message was not sent because the server could not be reached. Try again in a minute.'; msg.classList.add('err'); }
+    btn.disabled = false;
+  }));
 })();
