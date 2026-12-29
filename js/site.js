@@ -119,25 +119,36 @@
   $$('[data-filter]').forEach(root => {
     const items = $$(root.dataset.filter);
     const search = $('input[type=search]', root);
-    const empty = $(root.dataset.empty || '#none');
+    const empty = $(root.dataset.empty || '#none'), count = $('.count', root), buttons = $$('button[data-value]', root);
+    const cards = items.filter(el => !el.closest('.index')), noun = root.dataset.noun || 'items';
+    const tags = el => (el.dataset.tags || '').split(' ');
+    // the work type a project is mainly about comes first, so each button visibly changes the page
+    cards.forEach((el, i) => { el._i = i; });
+    buttons.forEach(b => { const n = b.dataset.value === 'all' ? cards.length : cards.filter(el => tags(el).includes(b.dataset.value)).length; b.append(' '); const s = document.createElement('span'); s.textContent = n; b.append(s); });
     let active = 'all';
     const apply = () => {
       const q = (search?.value || '').trim().toLowerCase();
       let shown = 0;
       items.forEach(el => {
-        const okTag = active === 'all' || (el.dataset.tags || '').split(' ').includes(active);
+        const okTag = active === 'all' || tags(el).includes(active);
         const okQ = !q || el.textContent.toLowerCase().includes(q);
         el.hidden = !(okTag && okQ);
-        if (!el.hidden) shown++;
+        if (!el.hidden && cards.includes(el)) shown++;
       });
+      const pos = el => (active === 'all' ? 0 : tags(el).indexOf(active));
+      if (cards[0]) cards[0].parentNode.append(...[...cards].sort((a, b) => pos(a) - pos(b) || a._i - b._i));
+      if (count) count.textContent = shown === cards.length ? `Showing all ${shown} ${noun}` : `Showing ${shown} of ${cards.length} ${noun}`;
       if (empty) empty.hidden = shown !== 0;
     };
-    $$('button[data-value]', root).forEach(b => b.addEventListener('click', () => {
+    const pick = b => {
       active = b.dataset.value;
-      $$('button[data-value]', root).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       apply();
-    }));
+    };
+    buttons.forEach(b => b.addEventListener('click', () => pick(b)));
     search?.addEventListener('input', apply);
+    const want = buttons.find(b => b.dataset.value === new URLSearchParams(location.search).get('type')); // links such as /projects/?type=building
+    if (want) pick(want); else apply();
   });
 
   // lightbox with zoom and drag
