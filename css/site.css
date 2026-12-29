@@ -326,3 +326,13 @@ form.inquiry .wa-send{background:#0E7A3F}form.inquiry .wa-send:hover{background:
 .chat-x{font:400 28px/1 var(--body);width:44px;height:44px;background:transparent;color:#fff;border:0;border-radius:var(--r);cursor:pointer}.chat-x:hover{background:#39424A}
 .chat form.inquiry{padding:18px 20px 20px;gap:14px}.chat form.inquiry textarea{min-height:104px}.chat .form-msg:empty{display:none}
 @media print{.wa,.chat,.site-head,.site-foot,.close,.hero-sites{display:none}.page-head,.sec.night{background:#fff;color:#000}}
+
+/* articles */
+.article{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(36px,6vw,96px);align-items:start}
+.article .prose{max-width:70ch;font-size:17px;line-height:1.68}.article .prose h2{font-size:25px;line-height:1.25;margin:42px 0 12px}.article .prose .by{margin:0 0 22px}
+.article .prose ol{padding-left:1.3em}.article .prose ol li,.article .prose ul li{margin-bottom:8px}.article .prose a{text-underline-offset:3px}
+.article aside{position:sticky;top:110px}.article aside h2{font-size:18px;margin-bottom:12px}.article aside ul{list-style:none}.article aside li{border-top:1px solid var(--line)}.article aside a{display:block;padding:11px 0}
+.article .formula{background:var(--mist);padding:16px 18px;font-weight:600;overflow-x:auto}
+.tbl{overflow-x:auto;margin:20px 0 24px}.tbl table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.4}.tbl th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:9px 12px 9px 0;vertical-align:bottom}.tbl td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0}.tbl .n{text-align:right;font-variant-numeric:tabular-nums}.tbl tfoot td{font-weight:600;background:#FFE695}.tbl tfoot td:first-child{padding-left:8px}.tbl th:last-child,.tbl td:last-child{padding-right:8px}
+.arts{list-style:none;border-top:1px solid var(--line)}.arts li{border-bottom:1px solid var(--line)}.arts a{display:block;text-decoration:none;padding:26px 0}.arts h3{font-size:24px;line-height:1.25}.arts a:hover h3{text-decoration:underline;text-decoration-color:var(--yel);text-decoration-thickness:2px;text-underline-offset:5px}.arts p{margin:8px 0 6px;max-width:66ch}.arts span{color:var(--soft);font-size:15px}
+@media(max-width:900px){.article{grid-template-columns:minmax(0,1fr)}.article aside{position:static}}
