@@ -3,6 +3,11 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  // The web font loads from here, so a slow font server cannot hold back the page or this script.
+  const font = document.createElement('link');
+  font.rel = 'stylesheet'; font.href = 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap';
+  document.head.append(font);
+
   // header glass on scroll
   const head = $('.site-head');
   const onScroll = () => head && head.classList.toggle('scrolled', scrollY > 8);
