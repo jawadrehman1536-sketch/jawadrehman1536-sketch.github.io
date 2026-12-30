@@ -175,6 +175,24 @@
     stage.addEventListener('wheel', e => { if (e.ctrlKey) { e.preventDefault(); setZ(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); } }, { passive: false });
   }
 
+  // FormSubmit: resolves only when it confirms delivery
+  const deliver = async (url, data) => {
+    const c = new AbortController(), timer = setTimeout(() => c.abort(), 115000);
+    try {
+      const response = await fetch(url, { method: 'POST', body: new URLSearchParams(data), headers: { Accept: 'application/json' }, signal: c.signal, credentials: 'omit' });
+      const result = await response.json();
+      if (!response.ok || String(result.success) !== 'true' || /activat|confirm your email/i.test(result.message || '')) throw new Error('Delivery unconfirmed');
+    } finally { clearTimeout(timer); }
+  };
+  // Digits with country code for wa.me. 03xx is a Pakistani mobile; any other number needs its country code.
+  const waNumber = (v) => {
+    let d = v.replace(/[^\d+]/g, '');
+    if (/^03\d{9}$/.test(d)) d = '92' + d.slice(1);
+    else if (d.startsWith('00')) d = d.slice(2);
+    d = d.replace(/^\+/, '');
+    return /^[1-9]\d{9,14}$/.test(d) ? d : '';
+  };
+
   // chat window: the round button opens it; the visitor picks the form or WhatsApp
   const chat = $('#chat'), open = $('.wa');
   if (chat && open) {
@@ -186,7 +204,7 @@
     const view = (v) => {
       pick.hidden = v !== 'pick'; wa.hidden = v !== 'wa'; mail.hidden = v !== 'form'; log.hidden = v === 'form'; alt.hidden = v === 'pick';
       ask.hidden = v !== 'wa' || sent;
-      if (!sent) hello.textContent = v === 'wa' ? 'Write your name and your message. The type of work, the city and your deadline help me reply faster.' : greeting;
+      if (!sent) hello.textContent = v === 'wa' ? 'Write your name, your WhatsApp number and your message. I will reply to you on WhatsApp.' : greeting;
       who.forEach((n, i) => { if (!n.value) n.value = who[1 - i].value; });
       const first = v === 'pick' ? $('button', pick) : v === 'form' ? who[1] : who[0].value ? text : who[0];
       first.focus({ preventScroll: true });
@@ -207,21 +225,35 @@
     text.addEventListener('input', grow);
     // Enter sends with a keyboard; on a phone it stays a new line
     text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer: fine)').matches) { e.preventDefault(); box.requestSubmit(); } });
-    box.addEventListener('submit', (e) => {
+    const phone = $('input[name=phone]', box), send = $('button', box);
+    phone.addEventListener('input', () => phone.setCustomValidity(''));
+    box.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const t = text.value.trim(), name = who[0].value.trim(), from = $('input[name=from]', box).value.trim();
-      if (!t || !name) return;
-      const full = [t, '', 'Name: ' + name, from && 'City or company: ' + from].filter((x, i) => x || i === 1).join('\n');
-      const url = box.dataset.wa + '?text=' + encodeURIComponent(full);
-      window.open(url, '_blank', 'noopener');
-      sent = true; ask.hidden = true;
+      const t = text.value.trim(), name = who[0].value.trim(), to = waNumber(phone.value);
+      if (!t || !name || send.disabled) return;
+      if (!to) { phone.setCustomValidity('Please write the number with its country code, for example +971 50 1234567.'); phone.reportValidity(); return; }
+      if ($('input[name=_honey]', box).value) return;
+      send.disabled = true; sent = true; ask.hidden = true;
       $$('.next', log).forEach((n) => n.remove());
-      add(full, true);
-      const p = add('WhatsApp opens with your message. Press send there and I will reply to you on WhatsApp. ');
-      p.classList.add('next');
-      const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open WhatsApp';
-      p.append(a);
+      const mine = add(t, true), note = add('Sending…');
+      note.classList.add('next');
       text.value = ''; grow(); log.scrollTop = log.scrollHeight;
+      const slow = setTimeout(() => { note.textContent = 'Still sending. Please keep this page open.'; }, 6500);
+      try {
+        await deliver($('form', mail).dataset.endpoint, {
+          _subject: 'Portfolio | WhatsApp chat from ' + name, name, whatsapp: '+' + to, message: t,
+          reply_on_whatsapp: 'https://wa.me/' + to + '?text=' + encodeURIComponent('Hello ' + name + ', this is Jawad Rehman. Thank you for your message on my website.'),
+          _url: location.origin + location.pathname
+        });
+        note.textContent = 'Sent. I will reply on WhatsApp at +' + to + '.';
+      } catch {
+        mine.remove(); text.value = t; grow();
+        note.textContent = 'I could not confirm that your message was sent. It is still in the box below. Try again, or ';
+        const a = document.createElement('a'); a.href = box.dataset.wa + '?text=' + encodeURIComponent(t + '\n\nName: ' + name); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'send it on WhatsApp';
+        note.append(a, '.');
+      } finally {
+        clearTimeout(slow); send.disabled = false; log.scrollTop = log.scrollHeight;
+      }
     });
   }
 
@@ -253,22 +285,13 @@
       btn.textContent = 'Sending…';
       msg.className = 'form-msg';
       msg.textContent = '';
-      const controller = new AbortController();
       const slow = setTimeout(() => {
         btn.textContent = 'Still sending…';
         msg.className = 'form-note';
         msg.textContent = 'Please keep this page open while we confirm your submission.';
       }, 6500);
-      const timer = setTimeout(() => controller.abort(), 115000);
       try {
-        const response = await fetch(f.dataset.endpoint, {
-          method: 'POST', body: new URLSearchParams(data), headers: { Accept: 'application/json' },
-          signal: controller.signal, credentials: 'omit'
-        });
-        const result = await response.json();
-        if (!response.ok || String(result.success) !== 'true' || /activat|confirm your email/i.test(result.message || '')) {
-          throw new Error('Delivery unconfirmed');
-        }
+        await deliver(f.dataset.endpoint, data);
         msg.className = 'form-msg ok';
         msg.textContent = f.dataset.done || 'Thank you. Your message was submitted. I’ll reply by email.';
         f.reset();
@@ -277,7 +300,6 @@
         msg.textContent = 'We couldn’t confirm delivery. Your message is still here. Please try again or use the email link below.';
       } finally {
         clearTimeout(slow);
-        clearTimeout(timer);
         btn.disabled = false;
         btn.textContent = label;
       }
