@@ -204,7 +204,7 @@
     const view = (v) => {
       pick.hidden = v !== 'pick'; wa.hidden = v !== 'wa'; mail.hidden = v !== 'form'; log.hidden = v === 'form'; alt.hidden = v === 'pick';
       ask.hidden = v !== 'wa' || sent;
-      if (!sent) hello.textContent = v === 'wa' ? 'Write your name, your WhatsApp number and your message. I will reply to you on WhatsApp.' : greeting;
+      if (!sent) hello.textContent = v === 'wa' ? 'Write your name, your WhatsApp number and your message. WhatsApp then opens with it, ready to send.' : greeting;
       who.forEach((n, i) => { if (!n.value) n.value = who[1 - i].value; });
       const first = v === 'pick' ? $('button', pick) : v === 'form' ? who[1] : who[0].value ? text : who[0];
       first.focus({ preventScroll: true });
@@ -235,24 +235,24 @@
       if ($('input[name=_honey]', box).value) return;
       send.disabled = true; sent = true; ask.hidden = true;
       $$('.next', log).forEach((n) => n.remove());
-      const mine = add(t, true), note = add('Sending…');
+      const url = box.dataset.wa + '?text=' + encodeURIComponent(t + '\n\nName: ' + name);
+      window.open(url, '_blank', 'noopener'); // before any wait, or the browser blocks it
+      add(t, true);
+      const note = add('Press send in WhatsApp and your message reaches me there. '), a = document.createElement('a');
       note.classList.add('next');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open WhatsApp';
+      note.append(a);
       text.value = ''; grow(); log.scrollTop = log.scrollHeight;
-      const slow = setTimeout(() => { note.textContent = 'Still sending. Please keep this page open.'; }, 6500);
       try {
         await deliver($('form', mail).dataset.endpoint, {
           _subject: 'Portfolio | WhatsApp chat from ' + name, name, whatsapp: '+' + to, message: t,
           reply_on_whatsapp: 'https://wa.me/' + to + '?text=' + encodeURIComponent('Hello ' + name + ', this is Jawad Rehman. Thank you for your message on my website.'),
           _url: location.origin + location.pathname
         });
-        note.textContent = 'Sent. I will reply on WhatsApp at +' + to + '.';
-      } catch {
-        mine.remove(); text.value = t; grow();
-        note.textContent = 'I could not confirm that your message was sent. It is still in the box below. Try again, or ';
-        const a = document.createElement('a'); a.href = box.dataset.wa + '?text=' + encodeURIComponent(t + '\n\nName: ' + name); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'send it on WhatsApp';
-        note.append(a, '.');
-      } finally {
-        clearTimeout(slow); send.disabled = false; log.scrollTop = log.scrollHeight;
+        const done = add('I also have a copy by email, so I can reply to +' + to + '.');
+        done.classList.add('next');
+      } catch { /* the copy failed; the WhatsApp message above still works */ } finally {
+        send.disabled = false; log.scrollTop = log.scrollHeight;
       }
     });
   }
