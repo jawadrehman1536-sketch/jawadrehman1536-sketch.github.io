@@ -175,18 +175,48 @@
     stage.addEventListener('wheel', e => { if (e.ctrlKey) { e.preventDefault(); setZ(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); } }, { passive: false });
   }
 
-  // message box: the round button opens it on the page
+  // chat window: the round button opens it on the page
   const chat = $('#chat'), open = $('.wa');
   if (chat && open) {
+    const log = $('.chat-log', chat), box = $('.chat-in', chat), text = $('textarea', box), mail = $('.chat-mail', chat), alt = $('.chat-email', chat);
     open.setAttribute('role', 'button'); open.setAttribute('aria-expanded', 'false'); open.setAttribute('aria-controls', 'chat');
     const show = (on) => {
       chat.hidden = !on; open.hidden = on; open.setAttribute('aria-expanded', String(on));
-      (on ? $('input[name=name]', chat) : open).focus();
+      (on ? text : open).focus();
+    };
+    const add = (t, mine) => { const p = document.createElement('p'); p.className = mine ? 'msg mine' : 'msg'; p.textContent = t; log.append(p); return p; };
+    const grow = () => { text.style.height = 'auto'; text.style.height = Math.min(text.scrollHeight + 2, 120) + 'px'; };
+    const emailView = (on) => {
+      mail.hidden = !on; box.hidden = on; log.hidden = on; alt.setAttribute('aria-expanded', String(on));
+      alt.textContent = on ? 'Back to chat' : 'No WhatsApp? Send by email';
+      const m = $('textarea', mail), last = $$('.mine', log).pop();
+      if (on && !m.value) m.value = text.value.trim() || (last ? last.textContent : '');
+      (on ? $('input[name=name]', mail) : text).focus();
     };
     open.addEventListener('click', (e) => { e.preventDefault(); show(true); });
     open.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); show(true); } });
     $('.chat-x', chat).addEventListener('click', () => show(false));
     chat.addEventListener('keydown', (e) => { if (e.key === 'Escape') show(false); });
+    alt.addEventListener('click', () => emailView(mail.hidden));
+    $$('.chat-ask button', chat).forEach((b) => b.addEventListener('click', () => { text.value = b.textContent + '. '; grow(); text.focus(); }));
+    text.addEventListener('input', grow);
+    // Enter sends with a keyboard; on a phone it stays a new line
+    text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer: fine)').matches) { e.preventDefault(); box.requestSubmit(); } });
+    box.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const t = text.value.trim();
+      if (!t) return;
+      const url = box.dataset.wa + '?text=' + encodeURIComponent(t);
+      window.open(url, '_blank', 'noopener');
+      $('.chat-ask', chat).hidden = true;
+      $$('.next', log).forEach((n) => n.remove());
+      add(t, true);
+      const p = add('WhatsApp opens with your message. Press send there and I will reply to you on WhatsApp. ');
+      p.classList.add('next');
+      const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open WhatsApp';
+      p.append(a);
+      text.value = ''; grow(); log.scrollTop = log.scrollHeight;
+    });
   }
 
   // "Send on WhatsApp": carries over what is already typed; the visitor presses send in WhatsApp
