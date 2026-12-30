@@ -175,42 +175,48 @@
     stage.addEventListener('wheel', e => { if (e.ctrlKey) { e.preventDefault(); setZ(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); } }, { passive: false });
   }
 
-  // chat window: the round button opens it on the page
+  // chat window: the round button opens it; the visitor picks the form or WhatsApp
   const chat = $('#chat'), open = $('.wa');
   if (chat && open) {
-    const log = $('.chat-log', chat), box = $('.chat-in', chat), text = $('textarea', box), mail = $('.chat-mail', chat), alt = $('.chat-email', chat);
+    const log = $('.chat-log', chat), pick = $('.chat-pick', chat), ask = $('.chat-ask', chat), wa = $('.chat-wa', chat), box = $('.chat-in', wa), text = $('textarea', box), mail = $('.chat-mail', chat), alt = $('.chat-alt', chat);
+    const who = [$('input[name=name]', box), $('input[name=name]', mail)];
+    const hello = $('.msg', log), greeting = hello.textContent;
+    let sent = false;
     open.setAttribute('role', 'button'); open.setAttribute('aria-expanded', 'false'); open.setAttribute('aria-controls', 'chat');
+    const view = (v) => {
+      pick.hidden = v !== 'pick'; wa.hidden = v !== 'wa'; mail.hidden = v !== 'form'; log.hidden = v === 'form'; alt.hidden = v === 'pick';
+      ask.hidden = v !== 'wa' || sent;
+      if (!sent) hello.textContent = v === 'wa' ? 'Write your name and your message. The type of work, the city and your deadline help me reply faster.' : greeting;
+      who.forEach((n, i) => { if (!n.value) n.value = who[1 - i].value; });
+      const first = v === 'pick' ? $('button', pick) : v === 'form' ? who[1] : who[0].value ? text : who[0];
+      first.focus({ preventScroll: true });
+    };
     const show = (on) => {
       chat.hidden = !on; open.hidden = on; open.setAttribute('aria-expanded', String(on));
-      (on ? text : open).focus();
+      if (on) view('pick'); else open.focus();
     };
     const add = (t, mine) => { const p = document.createElement('p'); p.className = mine ? 'msg mine' : 'msg'; p.textContent = t; log.append(p); return p; };
     const grow = () => { text.style.height = 'auto'; text.style.height = Math.min(text.scrollHeight + 2, 120) + 'px'; };
-    const emailView = (on) => {
-      mail.hidden = !on; box.hidden = on; log.hidden = on; alt.setAttribute('aria-expanded', String(on));
-      alt.textContent = on ? 'Back to chat' : 'No WhatsApp? Send by email';
-      const m = $('textarea', mail), last = $$('.mine', log).pop();
-      if (on && !m.value) m.value = text.value.trim() || (last ? last.textContent : '');
-      (on ? $('input[name=name]', mail) : text).focus();
-    };
     open.addEventListener('click', (e) => { e.preventDefault(); show(true); });
     open.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); show(true); } });
     $('.chat-x', chat).addEventListener('click', () => show(false));
     chat.addEventListener('keydown', (e) => { if (e.key === 'Escape') show(false); });
-    alt.addEventListener('click', () => emailView(mail.hidden));
-    $$('.chat-ask button', chat).forEach((b) => b.addEventListener('click', () => { text.value = b.textContent + '. '; grow(); text.focus(); }));
+    $$('button', pick).forEach((b) => b.addEventListener('click', () => view(b.dataset.view)));
+    $('.chat-back', chat).addEventListener('click', () => view('pick'));
+    $$('button', ask).forEach((b) => b.addEventListener('click', () => { text.value = b.textContent + '. '; grow(); (who[0].value ? text : who[0]).focus(); }));
     text.addEventListener('input', grow);
     // Enter sends with a keyboard; on a phone it stays a new line
     text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer: fine)').matches) { e.preventDefault(); box.requestSubmit(); } });
     box.addEventListener('submit', (e) => {
       e.preventDefault();
-      const t = text.value.trim();
-      if (!t) return;
-      const url = box.dataset.wa + '?text=' + encodeURIComponent(t);
+      const t = text.value.trim(), name = who[0].value.trim(), from = $('input[name=from]', box).value.trim();
+      if (!t || !name) return;
+      const full = [t, '', 'Name: ' + name, from && 'City or company: ' + from].filter((x, i) => x || i === 1).join('\n');
+      const url = box.dataset.wa + '?text=' + encodeURIComponent(full);
       window.open(url, '_blank', 'noopener');
-      $('.chat-ask', chat).hidden = true;
+      sent = true; ask.hidden = true;
       $$('.next', log).forEach((n) => n.remove());
-      add(t, true);
+      add(full, true);
       const p = add('WhatsApp opens with your message. Press send there and I will reply to you on WhatsApp. ');
       p.classList.add('next');
       const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open WhatsApp';
