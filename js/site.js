@@ -262,4 +262,7 @@
     } catch { msg.textContent = 'The message was not sent because the server could not be reached. Try again in a minute.'; msg.classList.add('err'); }
     btn.disabled = false;
   }));
+  // Organisations strip: the visitor can stop it.
+  const op = $('.orgs-pause');
+  if (op) op.addEventListener('click', () => { const off = op.closest('.orgs').classList.toggle('off'); op.textContent = off ? 'Play' : 'Pause'; op.setAttribute('aria-pressed', off); });
 })();
