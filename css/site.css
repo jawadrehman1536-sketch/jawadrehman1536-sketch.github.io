@@ -287,7 +287,7 @@ h2.gap{margin-top:44px}
 @media(max-width:860px){.page-head{padding-top:66px}.page-head.has:not(.photo) .in{grid-template-columns:minmax(0,1fr)}}
 .keyline{background:var(--mist);border-bottom:1px solid var(--line)}
 .keyline .wrap{display:grid;grid-template-columns:1.4fr 1.1fr 1.3fr .8fr;gap:18px 36px;padding-top:24px;padding-bottom:24px;align-items:start}
-.keyline span{display:block;font-size:var(--small);color:var(--soft);margin-bottom:3px}.keyline small{color:var(--soft)}.keyline b{font-size:15.5px;font-weight:600;line-height:1.4;display:block}.keyline .kv b{font:500 25px/1.25 var(--head);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.keyline span{display:block;font-size:var(--small);color:var(--soft);margin-bottom:3px}.keyline small{color:var(--soft)}.keyline small a{color:inherit;text-decoration:underline}.keyline b{font-size:15.5px;font-weight:600;line-height:1.4;display:block}.keyline .kv b{font:500 25px/1.25 var(--head);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 @media(max-width:860px){.keyline .wrap{grid-template-columns:1fr 1fr}.keyline .kv{grid-column:1/-1}}
 
 /* prose, facts, roles */
