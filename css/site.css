@@ -169,6 +169,23 @@ ul,ol{margin:0;padding:0}
 .xl .more td{background:var(--mist)}
 .xl-side h4{font-size:15.5px;margin-bottom:16px}
 .xl-note{margin:20px 0 0;font-size:15.5px;line-height:1.5}
+/* original workbook preview, drawn like Excel */
+.xw{background:#fff;border:1px solid #C9CFD2;border-radius:var(--r);overflow:hidden}
+.xw-p{padding:0;scroll-margin-top:110px}
+.xw-bar{display:flex;align-items:center;gap:10px;background:#1E6B41;color:#fff;padding:9px 14px;font-size:15px}.xw-bar b{flex:none;width:22px;height:22px;border-radius:3px;background:#fff;color:#1E6B41;font:700 14px/22px var(--body);text-align:center}.xw-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xw-bar i{margin-left:auto;font-style:normal;opacity:.9}
+.xw-grid{overflow:auto;max-height:620px}
+.xw table{border-collapse:separate;border-spacing:0;min-width:100%;font:14px/1.4 Calibri,Carlito,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums;color:#1A1D1F}
+.xw th,.xw td{border-right:1px solid #D9DDDF;border-bottom:1px solid #D9DDDF;padding:4px 8px}
+.xw th{background:#ECEFF0;color:#4C565D;font-weight:400;text-align:center;min-width:38px}
+.xw thead th{position:sticky;top:0;z-index:2}.xw tbody th{position:sticky;left:0;z-index:1;vertical-align:bottom}.xw thead th:first-child{left:0;z-index:3}
+.xw td{white-space:nowrap;vertical-align:bottom}.xw td.n{text-align:right}.xw td.w{white-space:normal;min-width:300px;max-width:460px}
+.xw .ttl td{text-align:center;font-weight:700}.xw .sect td,.xw .tot td{font-weight:700}.xw .tot td{background:#FFF2CC}
+.xw .hd td{font-weight:700;background:#E3EFDA;text-align:center;white-space:normal;min-width:84px}.xw .hd td.w{min-width:120px}
+.xw .gap td{color:#4C565D;background:repeating-linear-gradient(135deg,#F6F8F8 0 8px,#EEF1F2 8px 16px);padding:10px}
+.xw-tabs{display:flex;overflow-x:auto;background:#ECEFF0;border-top:1px solid #C9CFD2;padding:0 8px}
+.xw-tabs button{font:400 15px/1 var(--body);color:#39424A;background:transparent;border:0;border-right:1px solid #D0D5D8;padding:14px 16px;white-space:nowrap;cursor:pointer}.xw-tabs button:hover{background:#fff}
+.xw-tabs button[aria-selected=true]{background:#fff;color:#1E6B41;font-weight:600;box-shadow:inset 0 -3px 0 #1E6B41}
+@media(max-width:760px){.xw-grid{max-height:480px}.xw td.w{min-width:220px}.xw .ttl td{text-align:left}}
 .ask{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;margin-top:20px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}.ask p{margin:0;max-width:62ch}.ask .links{margin:0}
 .xl-src{margin:18px 0 0;font-size:14.5px;color:var(--soft);max-width:none}
 @media(max-width:1100px){.xl-body{grid-template-columns:minmax(0,1fr)}}
