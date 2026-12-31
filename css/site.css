@@ -387,9 +387,22 @@ form.inquiry .wa-send{background:#0E7A3F}form.inquiry .wa-send:hover{background:
 @media screen and (max-width:760px){
   .intro-top .portrait{grid-row:1;justify-self:center}
   .site-head .wrap{padding-right:calc(var(--px) + 52px);gap:8px}
-  .wa{z-index:41;right:var(--px);top:18px;bottom:auto;width:44px;height:44px;display:grid;place-items:center;padding:0;font-size:0;box-shadow:none}
-  .wa::before{content:"";width:23px;height:20px;border:2px solid currentColor;border-radius:7px;grid-area:1/1}
-  .wa::after{content:"";grid-area:1/1;width:7px;height:7px;transform:translate(-4px,9px) skewY(-35deg);background:inherit;border-left:2px solid white;border-bottom:2px solid white}
+  /* A 40px circle aligns with Menu, with a 44px touch target. */
+  .wa{
+    z-index:41;right:var(--px);top:18px;bottom:auto;width:44px;height:44px;
+    display:block;padding:0;font-size:0;line-height:0;box-shadow:none;
+    border:2px solid transparent;background-clip:padding-box;
+  }
+  .wa:hover{background-clip:padding-box}
+  .wa::before,.wa::after{content:"";position:absolute;left:50%;top:50%;pointer-events:none}
+  .wa::before{
+    width:22px;height:18px;transform:translate(-50%,-10px);
+    border:2px solid currentColor;border-radius:7px;
+  }
+  .wa::after{
+    width:7px;height:6px;transform:translate(-6px,5px) skewY(-32deg);
+    background:inherit;border-left:2px solid currentColor;border-bottom:2px solid currentColor;
+  }
   .journeys-nav .btn,.menu-btn{padding-inline:10px}
 }
 @media screen and (max-width:620px){.wa{top:11px}}
