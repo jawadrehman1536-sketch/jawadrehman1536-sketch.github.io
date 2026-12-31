@@ -382,3 +382,45 @@ form.inquiry .wa-send{background:#0E7A3F}form.inquiry .wa-send:hover{background:
 .case-val b,.nums dd,.pval b,.index span,.billsum b,.bars .bv{font-variant-numeric:tabular-nums lining-nums}
 .case-txt dt,.facts dt{letter-spacing:0}
 .prose>.big:first-child,.prose>h2+.big{font:540 clamp(19px,1.5vw,21.5px)/1.42 var(--head);font-stretch:112%;letter-spacing:-.016em;max-width:34em;text-wrap:pretty;margin-bottom:1.05em}
+
+/* Reserve the end of the fixed mobile header for chat, clear of page content. */
+@media screen and (max-width:760px){
+  .intro-top .portrait{grid-row:1;justify-self:center}
+  .site-head .wrap{padding-right:calc(var(--px) + 52px);gap:8px}
+  .wa{z-index:41;right:var(--px);top:18px;bottom:auto;width:44px;height:44px;display:grid;place-items:center;padding:0;font-size:0;box-shadow:none}
+  .wa::before{content:"";width:23px;height:20px;border:2px solid currentColor;border-radius:7px;grid-area:1/1}
+  .wa::after{content:"";grid-area:1/1;width:7px;height:7px;transform:translate(-4px,9px) skewY(-35deg);background:inherit;border-left:2px solid white;border-bottom:2px solid white}
+  .journeys-nav .btn,.menu-btn{padding-inline:10px}
+}
+@media screen and (max-width:620px){.wa{top:11px}}
+@media screen and (max-width:420px){
+  .site-head .wrap{padding-left:12px;padding-right:62px;gap:6px}
+  .wa{right:12px}
+  .journeys-nav .btn,.menu-btn{padding-inline:8px;font-size:14px}
+  .brand{font-size:16px}
+}
+@media screen and (max-width:355px){
+  .brand{font-size:14px}.brand small{font-size:10px;max-width:110px}
+  .site-head .wrap{padding-left:7px;padding-right:54px;gap:4px}.wa{right:6px}
+  .journeys-nav .btn,.menu-btn{padding-inline:6px}
+}
+.intro-top .links{margin-top:0;align-items:baseline}
+.sheet-open{margin-bottom:14px}
+html:has(.sheet-view[open]){overflow:hidden}
+.sheet-view{margin:0;padding:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;color:var(--ink)}
+.sheet-view[open]{display:flex;flex-direction:column}
+.sheet-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));background:var(--asphalt);color:white}
+.sheet-bar strong{margin-right:auto;font-size:16px}
+.sheet-bar button{min-width:44px;height:44px;padding:0 12px;background:transparent;color:white;border:1px solid var(--steel);border-radius:var(--r);cursor:pointer;font:600 16px var(--body)}
+.sheet-bar button:disabled{opacity:.5;cursor:default}
+.sheet-bar .sheet-close{margin-left:auto;background:var(--yel);color:var(--ink);border:0}
+.sheet-bar output{text-align:center;min-width:50px}
+.sheet-view .xl-grid{max-height:none;flex:1;min-height:0;overscroll-behavior:contain}
+.sheet-view progress{width:100%;height:6px;accent-color:var(--yel);flex:none}
+.sheet-view .sheet-tip{margin:0;padding:5px 12px max(5px,env(safe-area-inset-bottom));font-size:14px}
+.sheet-view .xl-grid:focus-visible{outline-offset:-3px}
+.sheet-view .xl-grid table{min-width:680px}
+.sheet-view .xl-grid tfoot td{position:static}
+@media(max-width:680px){.sheet-bar strong{width:100%;line-height:1.25}}
+@media print{.sheet-open,.sheet-view{display:none!important}}
+.prose + .deliver{margin-top:40px}
