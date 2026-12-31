@@ -177,14 +177,11 @@
 
   // Wait for the selected service to accept the request
   const deliver = async (url, data) => {
-    const fast = url === 'https://api.web3forms.com/submit';
-    if (fast) {
-      data.delete('_url');
-      data.delete('_honey');
-    }
-    const c = new AbortController(), timer = setTimeout(() => c.abort(), fast ? 45000 : 115000);
+    if (url !== 'https://api.web3forms.com/submit' || !data.get('access_key')) throw new Error('Invalid form destination');
+    data.delete('_honey');
+    const c = new AbortController(), timer = setTimeout(() => c.abort(), 45000);
     try {
-      const response = await fetch(url, { method: 'POST', body: fast ? data : new URLSearchParams(data), keepalive: true, headers: { Accept: 'application/json' }, signal: c.signal, credentials: 'omit' });
+      const response = await fetch(url, { method: 'POST', body: data, keepalive: true, headers: { Accept: 'application/json' }, signal: c.signal, credentials: 'omit' });
       const result = await response.json();
       if (!response.ok || String(result.success) !== 'true' || /activat|confirm your email/i.test(result.message || '')) throw new Error('Delivery unconfirmed');
     } finally { clearTimeout(timer); }
@@ -249,12 +246,18 @@
       note.append(a);
       text.value = ''; grow(); log.scrollTop = log.scrollHeight;
       try {
-        await deliver($('form', mail).dataset.endpoint, {
-          _subject: 'Portfolio | WhatsApp chat from ' + name, name, whatsapp: '+' + to, message: t,
-          reply_on_whatsapp: 'https://wa.me/' + to + '?text=' + encodeURIComponent('Hello ' + name + ', this is Jawad Rehman. Thank you for your message on my website.'),
-          _url: location.origin + location.pathname
-        });
-        const done = add('I also have a copy by email, so I can reply to +' + to + '.');
+        // Send only the WhatsApp fields, never a draft from the email panel.
+        const recipient = $('form', mail);
+        const copy = new FormData();
+        copy.set('access_key', recipient.elements.access_key.value);
+        copy.set('subject', 'Portfolio | WhatsApp chat');
+        copy.set('name', name);
+        copy.set('whatsapp', '+' + to);
+        copy.set('message', t);
+        copy.set('reply_on_whatsapp', 'https://wa.me/' + to + '?text=' + encodeURIComponent('Hello ' + name + ', this is Jawad Rehman. Thank you for your message on my website.'));
+        copy.set('page', location.origin + location.pathname);
+        await deliver(recipient.dataset.endpoint, copy);
+        const done = add('An email copy was submitted. I can reply to +' + to + '.');
         done.classList.add('next');
       } catch { /* the copy failed; the WhatsApp message above still works */ } finally {
         send.disabled = false; log.scrollTop = log.scrollHeight;
@@ -277,11 +280,13 @@
     f.addEventListener('submit', async e => {
       e.preventDefault();
       if (btn.disabled) return;
-      if (f.dataset.endpoint.endsWith('/submit') && !f.elements.access_key) return;
       const data = new FormData(f);
-      data.set('_url', location.origin + location.pathname);
+      if (f.closest('.chat-mail')) data.set('page', location.origin + location.pathname);
       const reply = (data.get('reply_to') || '').trim();
-      if (reply.includes('@')) data.set('email', reply); // lets the owner press Reply
+      if (reply) {
+        data.set(reply.includes('@') ? 'email' : 'phone', reply);
+        data.delete('reply_to');
+      }
       msg.className = 'form-msg err';
       if (data.get('_honey') || !data.get('name').trim() || data.get('message').trim().length < 10) {
         msg.textContent = 'Please enter your name and at least 10 characters in your message.';
