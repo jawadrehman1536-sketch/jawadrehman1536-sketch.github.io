@@ -1,35 +1,134 @@
-// Only rasterized excerpts are served. Keep the responsive table as the accessible source.
+// Only watermarked excerpts are public. The original workbooks stay offline.
 (() => {
   const panels = [...document.querySelectorAll('main .xl-panel')];
-  const labels = ['Bill 4-E · Slope protection','NSI-1 · Shotcrete','Bill 4-E-1 · Common soil',
-    'Tunnel cost summary','Earlier estimate · Bills 1 to 7','Options 1 to 5',
-    'C-factor · Material weightings','Grand summary · N-50','Revised PC-I summary'];
+  const sheets = [
+    ['Mashkhel–Panjgur · Section IV', 'Priced BOQ · Bill 4-E · 29 Oct 2024'],
+    ['Muzaffarabad–Chakothi · S-3', 'Shotcrete rate analysis · NSI-1 · 2 Oct 2024'],
+    ['Mashkhel–Panjgur · Section IV', 'Common soil measurement · Bill 4-E-1 · 29 Oct 2024'],
+    ['Khwazakhela–Besham Expressway', 'Tunnel cost per metre · 7 Mar 2024'],
+    ['Kashmir Highway · River Jhelum', 'Estimate comparison · Bills 1 to 7',
+      'Read the three figures from left to right as the earlier estimate, revised estimate and change in PKR. Parentheses indicate a decrease.'],
+    ['Nijaat Square · Kabul', 'Rough estimate · Five options · Jul 2024',
+      'The original sheet labels the Afghan afghani “AFR”. The table uses its standard currency code, AFN. The amounts are unchanged.'],
+    ['Pinjra Bridge · N-65', 'Material weightings · C-factor · 25 Oct 2023'],
+    ['Danasar · N-50', 'Site-wise estimate · Jun 2024'],
+    ['Kohala–Muzaffarabad · S-2', 'Revised PC-I summary · 13 Mar 2025']
+  ];
   const modal = document.createElement('dialog');
   modal.className = 'original-view';
   modal.setAttribute('aria-labelledby','original-title');
-  modal.innerHTML = `<div class="original-bar"><strong id="original-title"></strong>
-    <button type="button" aria-label="Zoom out">−</button><button type="button">Fit width</button>
-    <button type="button" aria-label="Zoom in">+</button><button type="button" autofocus>Close</button></div>
-    <div class="paper" tabindex="0" role="region" aria-label="Original sheet preview"><img draggable="false" alt=""></div>`;
+  modal.innerHTML = `<div class="original-bar">
+    <div class="identity" aria-live="polite"><strong id="original-title"></strong><span></span></div>
+    <div class="steps"><button type="button">Previous</button><span></span><button type="button">Next</button></div>
+    <div class="lens"><button type="button" aria-label="Zoom out">−</button><output></output><button type="button" aria-label="Zoom in">+</button>
+    <button type="button">Fit page</button><button type="button">Fit width</button></div>
+    <button type="button" class="dismiss" autofocus>Close</button></div>
+    <p class="source-note" hidden></p>
+    <div class="paper" tabindex="0" role="region" aria-label="Original worksheet preview"><img draggable="false" alt=""><span role="status"></span></div>
+    <div class="view-foot">For portfolio review only. Thank you for respecting project confidentiality.</div>`;
   document.body.append(modal);
-  const paper = modal.querySelector('.paper'), image = paper.querySelector('img');
-  const [minus, fit, plus, close] = modal.querySelectorAll('button');
-  let scale = 1;
-  function zoom(value) {
-    const ratio = value / scale;
-    scale = value;
-    const left = (paper.scrollLeft + paper.clientWidth/2) * ratio - paper.clientWidth/2;
-    const top = (paper.scrollTop + paper.clientHeight/2) * ratio - paper.clientHeight/2;
-    image.style.width = (scale * 100) + '%';
-    minus.disabled = scale <= 1;
-    plus.disabled = scale >= 4;
-    paper.scrollTo(left,top);
+  const get = s => modal.querySelector(s);
+  const paper = get('.paper'), image = get('img'), status = get('[role=status]');
+  const [prev,next,minus,plus,page,width,close] = modal.querySelectorAll('button');
+  const points = new Map();
+  let current = 0, mode = 'width', lastTap, start, movement;
+  function fitWidth() { return paper.clientWidth; }
+  function fitPage() { return Math.min(fitWidth(), (paper.offsetHeight-1) * image.naturalWidth / image.naturalHeight); }
+  function zoom(value, from, to = from) {
+    if (!image.naturalWidth || !modal.open) return;
+    const old = image.getBoundingClientRect();
+    const x = from && (from.x-old.left)/old.width, y = from && (from.y-old.top)/old.height;
+    const w = Math.max(fitPage(), Math.min(value,fitWidth()*4));
+    image.style.width = Math.floor(w)+'px';
+    const rect = image.getBoundingClientRect();
+    if (from) {
+      paper.scrollLeft += rect.left + x*rect.width - to.x;
+      paper.scrollTop += rect.top + y*rect.height - to.y;
+    } else paper.scrollTo(0,0);
+    get('output').value = Math.round(w/fitWidth()*100)+'%';
+    minus.disabled = w <= fitPage()+1;
+    plus.disabled = w >= fitWidth()*4-1;
+    width.setAttribute('aria-pressed',String(mode==='width'));
+    page.setAttribute('aria-pressed',String(mode==='page'));
   }
-  minus.onclick = () => zoom(scale - .5);
-  plus.onclick = () => zoom(scale + .5);
-  fit.onclick = () => zoom(1);
-  close.onclick = () => modal.close();
-  paper.oncontextmenu = e => e.preventDefault();
+  function fit(kind) {
+    mode = kind;
+    if (image.naturalWidth) zoom(kind === 'page' ? fitPage() : fitWidth());
+  }
+  function changeZoom(w, origin = {x:innerWidth/2,y:innerHeight/2}, target = origin) {
+    mode='manual';
+    zoom(w,origin,target);
+  }
+  function show(i) {
+    if (i<0 || i>=sheets.length) return;
+    current=i;
+    points.clear();
+    lastTap=null;
+    const [title,details,note] = sheets[i];
+    get('strong').textContent=title;
+    get('.identity span').textContent=details;
+    get('.steps span').textContent=(i+1)+' / '+sheets.length;
+    get('.source-note').textContent=note || '';
+    get('.source-note').hidden=!note;
+    prev.disabled=i===0;
+    next.disabled=i===sheets.length-1;
+    image.alt=title+' — '+details;
+    status.textContent='Loading preview…';
+    image.style.visibility='hidden';
+    get('output').value='';
+    image.onload=()=>{
+      status.textContent='';
+      image.style.visibility='visible';
+      fit('width');
+    };
+    image.onerror=()=>{ status.textContent='Preview unavailable. Please use the table below.'; };
+    if (!modal.open) modal.showModal();
+    image.src=panels[i].querySelector('.preview-btn img').src;
+  }
+  prev.onclick=()=>show(current-1);
+  next.onclick=()=>show(current+1);
+  minus.onclick=()=>changeZoom(image.clientWidth/1.4);
+  plus.onclick=()=>changeZoom(image.clientWidth*1.4);
+  page.onclick=()=>fit('page');
+  width.onclick=()=>fit('width');
+  close.onclick=()=>modal.close();
+  paper.oncontextmenu=e=>e.preventDefault();
+  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const middle=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+  function toggle(p) {
+    if(image.clientWidth>fitWidth()+1) fit('width');
+    else changeZoom(fitWidth()*2,p);
+  }
+  paper.onpointerdown=e=>{
+    if(e.pointerType==='mouse'||points.size>=2) return;
+    paper.setPointerCapture(e.pointerId);
+    points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    start={x:e.clientX,y:e.clientY,time:e.timeStamp};
+    movement=points.size>1;
+    if(movement) lastTap=null;
+  };
+  paper.onpointermove=e=>{
+    if(!points.has(e.pointerId))return;
+    const old=points.get(e.pointerId), p={x:e.clientX,y:e.clientY};
+    points.set(e.pointerId,p);
+    if(points.size===2){
+      const other=[...points.values()].find(a=>a!==p);
+      changeZoom(image.clientWidth*distance(p,other)/Math.max(1,distance(old,other)),middle(old,other),middle(p,other));
+    } else {
+      if(distance(start,p)>7)movement=true;
+      paper.scrollLeft+=old.x-p.x;
+      paper.scrollTop+=old.y-p.y;
+    }
+  };
+  paper.onpointercancel=paper.onlostpointercapture=e=>points.delete(e.pointerId);
+  paper.onpointerup=e=>{
+    if(!points.delete(e.pointerId)||movement||e.timeStamp-start.time>320)return;
+    if(lastTap && start.time-lastTap.time<350 && distance(start,lastTap)<32){
+      toggle(start);lastTap=null;
+    } else lastTap=start;
+  };
+  paper.ondblclick=e=>{if(e.sourceCapabilities && !e.sourceCapabilities.firesTouchEvents)toggle({x:e.clientX,y:e.clientY});};
+  new ResizeObserver(()=>{if(modal.open && mode!=='manual')fit(mode);}).observe(paper);
   panels.forEach((panel,i) => {
     const grid = panel.querySelector('.xl-grid');
     const headings = [...grid.querySelectorAll('thead th')].map(th => th.textContent);
@@ -44,17 +143,10 @@
     thumb.draggable = false;
     thumb.loading = 'lazy';
     thumb.alt = '';
-    thumb.src = '/boq-samples/preview-' + (i+1) + '.webp';
+    thumb.src = i===4 ? '/boq-samples/comparison.webp' : '/boq-samples/preview-' + (i+1) + '.webp';
     button.append(thumb,'Original preview');
     button.oncontextmenu = e => e.preventDefault();
-    button.onclick = () => {
-      modal.querySelector('strong').textContent = labels[i];
-      image.alt = labels[i] + ' — original worksheet excerpt';
-      image.src = thumb.src;
-      modal.showModal();
-      zoom(1);
-      paper.scrollTo(0,0);
-    };
+    button.onclick = () => show(i);
     panel.querySelector('.sheet-tools').prepend(button);
   });
 })();
