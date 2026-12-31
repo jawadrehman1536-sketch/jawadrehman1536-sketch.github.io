@@ -336,41 +336,92 @@
   if (op) op.addEventListener('click', () => { const off = op.closest('.orgs').classList.toggle('off'); op.textContent = off ? 'Play' : 'Pause'; op.setAttribute('aria-pressed', off); });
 })();
 
-// Expand the selected BOQ in a native modal. Keep the original sheet and scroll position intact.
+// Keep live tables intact. The dialog contains only a copy of the selected sheet.
 (() => {
-  if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
-  const grids = document.querySelectorAll('main .xl-grid');
+  const grids = Array.from(document.querySelectorAll('main .xl-grid'));
   if (!grids.length) return;
+  if ('IntersectionObserver' in window) {
+    const visible = new Set();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      document.body.classList.toggle('reading-sheet', visible.size > 0);
+    }, {rootMargin:'60px 0px'});
+    document.querySelectorAll('main .xl').forEach(book => observer.observe(book));
+  }
+  if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
   const view = document.createElement('dialog');
   view.className = 'xl sheet-view';
-  view.setAttribute('aria-labelledby', 'sheet-heading');
-  view.innerHTML = '<div class="sheet-bar"><strong id="sheet-heading"></strong><button type="button" aria-label="Zoom out">−</button><output aria-live="polite"></output><button type="button" aria-label="Zoom in">+</button><button type="button" class="sheet-close">Close</button></div><div class="xl-grid" role="region" tabindex="0" aria-label="Expanded table"></div><progress aria-label="Horizontal scroll position"></progress><p class="sheet-tip">Scroll sideways for more columns.</p>';
+  view.setAttribute('aria-labelledby','sheet-heading');
+  view.innerHTML = `<div class="sheet-bar">
+    <strong id="sheet-heading" aria-live="polite"></strong>
+    <div class="sheet-switch"><button type="button">Previous</button><span></span><button type="button">Next</button></div>
+    <button type="button" aria-label="Zoom out">−</button><output aria-live="polite"></output><button type="button" aria-label="Zoom in">+</button>
+    <button type="button" class="fit-mode" aria-pressed="false">Fit to screen</button>
+    <button type="button" class="sheet-close">Close</button></div>
+    <div class="xl-grid" role="region" aria-label="Expanded table" tabindex="0"></div>
+    <progress aria-label="Horizontal scroll position"></progress><p class="sheet-tip">Scroll sideways for more columns.</p>`;
   document.body.append(view);
   const box = view.querySelector('.xl-grid'), bar = view.querySelector('progress');
-  const [minus, plus, close] = view.querySelectorAll('button');
-  const levels = [75, 90, 100, 115, 130, 150, 175, 200];
-  let level = 2;
+  const [prev,next,minus,plus,fit,close] = view.querySelectorAll('button');
+  const levels = [25,35,50,65,75,90,100,115,130,150,175,200];
+  let index = 0, percent = 100, fitting = false;
   function track() {
     const max = box.scrollWidth - box.clientWidth;
     bar.hidden = view.querySelector('.sheet-tip').hidden = max <= 1;
-    bar.max = Math.max(1, max);
+    bar.max = Math.max(1,max);
     bar.value = box.scrollLeft;
   }
-  function zoom(index) {
-    level = index;
-    minus.disabled = index === 0;
-    plus.disabled = index === levels.length - 1;
-    view.querySelector('output').value = levels[index] + '%';
-    box.firstElementChild.style.zoom = levels[index] / 100;
+  function zoom(value, auto = false) {
+    const table = box.firstElementChild;
+    fitting = auto;
+    if (auto) {
+      table.style.zoom = 1;
+      value = Math.min(100,Math.floor(100 * (box.clientWidth - 2) / table.offsetWidth));
+    }
+    percent = Math.max(1,value);
+    table.style.zoom = percent / 100;
+    if (auto) {
+      while (box.scrollWidth > box.clientWidth + 1 && percent > 1) {
+        percent--;
+        table.style.zoom = percent / 100;
+      }
+      box.scrollLeft = 0;
+    }
+    minus.disabled = percent <= levels[0];
+    plus.disabled = percent >= 200;
+    fit.setAttribute('aria-pressed',String(auto));
+    view.querySelector('output').value = percent + '%';
     track();
   }
-  minus.onclick = () => zoom(level - 1);
-  plus.onclick = () => zoom(level + 1);
+  function show(i) {
+    index = i;
+    const grid = grids[i];
+    const title = grid.getAttribute('aria-label') || 'Estimate';
+    view.querySelector('strong').textContent = title.replace(/, table$/, '');
+    prev.disabled = i === 0;
+    next.disabled = i === grids.length - 1;
+    view.querySelector('.sheet-switch').hidden = grids.length < 2;
+    view.querySelector('.sheet-switch span').textContent = (i + 1) + ' / ' + grids.length;
+    const table = grid.querySelector('table').cloneNode(true);
+    table.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+    box.replaceChildren(table);
+    if (!view.open) view.showModal();
+    box.scrollTo(0,0);
+    zoom(percent,fitting);
+  }
+  prev.onclick = () => show(index - 1);
+  next.onclick = () => show(index + 1);
+  minus.onclick = () => zoom(levels.filter(n => n < percent).pop());
+  plus.onclick = () => zoom(levels.find(n => n > percent));
+  fit.onclick = () => fitting ? zoom(100) : zoom(100,true);
   close.onclick = () => view.close();
-  box.addEventListener('scroll', track, {passive:true});
-  window.addEventListener('resize', () => { if (view.open) track(); });
+  box.addEventListener('scroll',track,{passive:true});
+  window.addEventListener('resize', () => { if (view.open) zoom(percent,fitting); });
   view.onclose = () => box.replaceChildren();
-  grids.forEach(grid => {
+  grids.forEach((grid,i) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'btn yel sheet-open';
@@ -378,13 +429,9 @@
     button.setAttribute('aria-haspopup','dialog');
     grid.before(button);
     button.onclick = () => {
-      view.querySelector('strong').textContent = grid.getAttribute('aria-label').replace(/, table$/, '');
-      const table = grid.querySelector('table').cloneNode(true);
-      table.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
-      box.replaceChildren(table);
-      view.showModal();
-      zoom(2);
-      box.scrollTo(0, 0);
+      fitting = false;
+      percent = 100;
+      show(i);
       box.focus();
     };
   });

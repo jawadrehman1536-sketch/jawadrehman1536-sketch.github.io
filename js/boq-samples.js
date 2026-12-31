@@ -1,9 +1,10 @@
 // Reuse the existing tabs and full-screen viewer, including links to individual sheets.
 (() => {
-  const book = document.querySelector('main [data-tabs]');
+  const book = document.querySelector('main .xl');
   if (!book) return;
   const tabs = Array.from(book.querySelectorAll('[data-tab]'));
   const panels = Array.from(book.querySelectorAll('[data-panel]'));
+  if (tabs.length > 1) {
   const label = document.createElement('label');
   label.className = 'sheet-choice';
   label.textContent = 'Choose a sample sheet';
@@ -24,13 +25,14 @@
   window.addEventListener('hashchange', sync);
   window.addEventListener('pageshow', sync);
   sync();
+  }
   const observer = new ResizeObserver(entries => {
     for (const {target} of entries) {
       const tip = target.closest('.xl-body').querySelector('.swipe');
       tip.hidden = target.scrollWidth <= target.clientWidth + 1;
     }
   });
-  for (const grid of book.querySelectorAll('.xl-body > .xl-grid')) {
+  for (const grid of book.querySelectorAll('.xl-body .xl-grid')) {
     const body = grid.parentElement;
     const tools = document.createElement('div');
     tools.className = 'sheet-tools';

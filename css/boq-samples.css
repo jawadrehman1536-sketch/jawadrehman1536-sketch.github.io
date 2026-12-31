@@ -1,53 +1,105 @@
 /* Keep all nine workbook sheets accessible without scrolling the tab strip. */
-.pg-boq-samples main .xl[data-tabs] .xl-tabs {
+body.has-sheets main .xl[data-tabs]:not(.one) .xl-tabs {
   display:grid;
-  grid-template-columns:repeat(9,minmax(0,1fr));
+  grid-template-columns:repeat(var(--count,9),minmax(0,1fr));
   align-items:stretch;
 }
-.pg-boq-samples .xl-tabs button {
+body.has-sheets .xl-tabs button {
   line-height:1.2;
   white-space:normal;
   padding:12px 4px;
   overflow-wrap:anywhere;
 }
-.pg-boq-samples .xl-tabs button[aria-selected=true]{background:var(--yel)}
-.pg-boq-samples main .xl-body {
+body.has-sheets .xl-tabs button[aria-selected=true]{background:var(--yel)}
+body.has-sheets main .xl-body {
   display:flex;
   flex-direction:column;
   align-items:stretch;
   gap:0;
 }
-.pg-boq-samples .xl-body .xl-side {
+body.has-sheets .xl-body .xl-side {
   display:grid;
   grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
   gap:0 36px;
   margin-top:28px;
 }
-.pg-boq-samples .xl-side h4{grid-column:1/-1}
-.pg-boq-samples .xl-body .xl-note{margin:0}
-.pg-boq-samples .sheet-tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
-.pg-boq-samples .sheet-tools .sheet-open{margin:0;padding:13px 18px}
-.pg-boq-samples .sheet-tools .swipe{display:block;margin:0}
-.pg-boq-samples main .xl-grid{max-height:min(65vh,680px);scrollbar-color:var(--steel) var(--mist)}
-.pg-boq-samples main .xl-grid td,.pg-boq-samples main .xl-grid th{padding:11px 12px}
-.pg-boq-samples main .xl-grid th.n{text-align:right}
-.pg-boq-samples main .xl-grid td:first-child{white-space:normal;min-width:75px}
-.pg-boq-samples .xl-grid td.n{white-space:nowrap}
-.pg-boq-samples .sheet-choice{display:none}
+body.has-sheets .xl-side h4{grid-column:1/-1}
+body.has-sheets .xl-body .xl-note{margin:0}
+body.has-sheets .sheet-tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+body.has-sheets .sheet-tools .sheet-open{margin:0;padding:13px 18px}
+body.has-sheets .sheet-tools .swipe{display:block;margin:0}
+body.has-sheets main .xl-grid{max-height:min(65vh,680px);scrollbar-color:var(--steel) var(--mist)}
+body.has-sheets main .xl-grid td,body.has-sheets main .xl-grid th{padding:11px 12px}
+body.has-sheets main .xl-grid th.n{text-align:right}
+body.has-sheets main .xl-grid td:first-child{white-space:normal;min-width:75px}
+body.has-sheets .xl-grid td.n{white-space:nowrap}
+body.has-sheets .sheet-choice{display:none}
 @media(max-width:1150px){
-  .pg-boq-samples main .xl[data-tabs] .xl-tabs{grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:8px}
-  .pg-boq-samples .xl-tabs button{border-radius:4px}
+  body.has-sheets main .xl[data-tabs]:not(.one) .xl-tabs{grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:8px}
+  body.has-sheets .xl-tabs button{border-radius:4px}
 }
 @media(max-width:760px){
-  .pg-boq-samples main .xl[data-tabs] .sheet-choice + .xl-tabs{display:none}
-  .pg-boq-samples .sheet-choice{display:grid;gap:6px;background:var(--asphalt);color:white;padding:14px 16px;font-size:15px}
-  .pg-boq-samples .sheet-choice select{min-width:0;width:100%;padding:12px;border-radius:var(--r);font:600 16px var(--body);background:white;color:var(--ink)}
-  .pg-boq-samples .xl-body .xl-side{display:block}
-  .pg-boq-samples .xl-body .xl-note{margin-top:18px}
-  .pg-boq-samples main .xl-panel{padding:16px 12px}
-  .pg-boq-samples main .xl-grid td,.pg-boq-samples main .xl-grid th{padding:9px 8px}
-  .pg-boq-samples main .xl-grid td:nth-child(2):not(.n){min-width:160px}
-  .pg-boq-samples main .xl-grid td:first-child{min-width:58px}
-  .pg-boq-samples .xl-grid th.n{min-width:110px}
-  .pg-boq-samples .xl-title{gap:12px;margin-bottom:16px}
+  body.has-sheets main .xl[data-tabs] .sheet-choice + .xl-tabs{display:none}
+  body.has-sheets .sheet-choice{display:grid;gap:6px;background:var(--asphalt);color:white;padding:14px 16px;font-size:15px}
+  body.has-sheets .sheet-choice select{min-width:0;width:100%;padding:12px;border-radius:var(--r);font:600 16px var(--body);background:white;color:var(--ink)}
+  body.has-sheets .xl-body .xl-side{display:block}
+  body.has-sheets .xl-body .xl-note{margin-top:18px}
+  body.has-sheets main .xl-panel{padding:16px 12px}
+  body.has-sheets main .xl-grid td,body.has-sheets main .xl-grid th{padding:9px 8px}
+  body.has-sheets main .xl-grid td:nth-child(2):not(.n){min-width:160px}
+  body.has-sheets main .xl-grid td:first-child{min-width:58px}
+  body.has-sheets .xl-grid th.n{min-width:110px}
+  body.has-sheets .xl-title{gap:12px;margin-bottom:16px}
+}
+
+body.has-sheets .xl-tabs:has(>button:nth-child(5):last-child){--count:5}
+body.has-sheets .xl-tabs:has(>button:nth-child(6):last-child){--count:6}
+/* Leave the table's rightmost column clear while keeping the chat trigger available. */
+@media screen and (min-width:761px){
+  body.reading-sheet .wa{
+    display:grid;place-items:center;width:40px;height:40px;right:5px;
+    font-size:0;padding:0;box-shadow:0 2px 6px #0002;
+  }
+  body.reading-sheet .wa::before{
+    content:"";grid-area:1/1;width:22px;height:18px;border-radius:7px;border:2px solid currentColor;
+  }
+  body.reading-sheet .wa::after{
+    content:"";grid-area:1/1;width:6px;height:6px;transform:translate(-4px,8px) skewY(-35deg);
+    background:inherit;border-left:2px solid white;border-bottom:2px solid white;
+  }
+}
+.sheet-bar .fit-mode[aria-pressed=true]{border-color:var(--yel);color:var(--yel)}
+.sheet-bar .sheet-switch{display:flex;align-items:center;gap:8px}
+.sheet-bar .sheet-switch span{font-size:14px;white-space:nowrap}
+.sheet-bar strong{flex:1 1 210px;line-height:1.2}
+.sheet-bar button{white-space:nowrap}
+@media(max-width:950px){
+  .sheet-bar{gap:6px;padding:8px}
+  .sheet-bar strong{flex:1 0 100%;font-size:15px}
+  .sheet-bar .sheet-switch{width:100%;justify-content:space-between}
+  .sheet-bar button{padding:0 8px;font-size:14px;min-width:39px;height:40px}
+  .sheet-bar output{min-width:44px;font-size:14px}
+}
+@media(max-height:460px){
+  .sheet-bar strong{font-size:14px;flex:1 0 100%}
+  .sheet-bar .sheet-switch{width:auto}
+  .sheet-bar button{height:34px}
+}
+.pg-home .belt img{width:128px;height:78px;object-fit:contain}
+.pg-home .belt img[src*="faisal-town"]{max-height:68px}
+.pg-home .belt .mark{margin-bottom:12px}
+.pg-home .belt li{padding-inline:10px}
+@media(max-width:760px){
+  .pg-home .orgs-pause,.pg-home .belt .copy{display:none}
+  .pg-home .belt{mask:none;-webkit-mask:none;overflow:visible}
+  .pg-home .belt ul:not(.copy){
+    animation:none;display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px;
+  }
+  .pg-home .belt li{width:auto;padding:0}
+  .pg-home .belt li:last-child:nth-child(odd){grid-column:1/-1;width:50%;justify-self:center}
+  .pg-home .belt .mark{height:68px;margin-bottom:9px}
+  .pg-home .belt img{width:108px;height:68px}
+  .pg-home .belt b{font-size:16px}
+  .pg-home .belt li>span:not(.mark){font-size:14px}
+  .pg-home .orgs>p{margin-top:26px}
 }

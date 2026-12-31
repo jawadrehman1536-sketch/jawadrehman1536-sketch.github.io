@@ -1,0 +1,8 @@
+#quote .quote-choice > span{display:none}
+@media(max-width:1100px){
+  #quote .quote-choice{position:relative;display:block;min-width:0}
+  #quote .quote-choice > span{display:block;white-space:normal;overflow-wrap:anywhere;font:400 16.5px/1.35 var(--body);padding:12px 36px 12px 13px;border:1.5px solid var(--steel);border-radius:var(--r);background:white;color:var(--ink)}
+  #quote .quote-choice::after{content:"";position:absolute;width:7px;height:7px;right:14px;top:calc(50% - 5px);transform:rotate(45deg);border:solid var(--ink);border-width:0 2px 2px 0;pointer-events:none}
+  #quote .quote-choice select{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}
+  #quote .quote-choice:focus-within{outline:3px solid var(--yel);outline-offset:2px}
+}
