@@ -175,11 +175,16 @@
     stage.addEventListener('wheel', e => { if (e.ctrlKey) { e.preventDefault(); setZ(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); } }, { passive: false });
   }
 
-  // FormSubmit: resolves only when it confirms delivery
+  // Wait for the selected service to accept the request
   const deliver = async (url, data) => {
-    const c = new AbortController(), timer = setTimeout(() => c.abort(), 115000);
+    const fast = url === 'https://api.web3forms.com/submit';
+    if (fast) {
+      data.delete('_url');
+      data.delete('_honey');
+    }
+    const c = new AbortController(), timer = setTimeout(() => c.abort(), fast ? 45000 : 115000);
     try {
-      const response = await fetch(url, { method: 'POST', body: new URLSearchParams(data), headers: { Accept: 'application/json' }, signal: c.signal, credentials: 'omit' });
+      const response = await fetch(url, { method: 'POST', body: fast ? data : new URLSearchParams(data), keepalive: true, headers: { Accept: 'application/json' }, signal: c.signal, credentials: 'omit' });
       const result = await response.json();
       if (!response.ok || String(result.success) !== 'true' || /activat|confirm your email/i.test(result.message || '')) throw new Error('Delivery unconfirmed');
     } finally { clearTimeout(timer); }
@@ -264,7 +269,7 @@
     a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent(text);
   }));
 
-  // GitHub version: FormSubmit passes the message to the mailbox. Shown only once this handler is ready.
+  // GitHub version: The form provider passes the message to the mailbox. Shown only once this handler is ready.
   $$('form.inquiry[data-endpoint]').forEach(f => {
     const msg = $('.form-msg', f);
     const btn = $('button[type=submit]', f);
@@ -272,6 +277,7 @@
     f.addEventListener('submit', async e => {
       e.preventDefault();
       if (btn.disabled) return;
+      if (f.dataset.endpoint.endsWith('/submit') && !f.elements.access_key) return;
       const data = new FormData(f);
       data.set('_url', location.origin + location.pathname);
       const reply = (data.get('reply_to') || '').trim();
