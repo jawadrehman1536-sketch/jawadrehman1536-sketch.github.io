@@ -1,0 +1,53 @@
+/* Keep all nine workbook sheets accessible without scrolling the tab strip. */
+.pg-boq-samples main .xl[data-tabs] .xl-tabs {
+  display:grid;
+  grid-template-columns:repeat(9,minmax(0,1fr));
+  align-items:stretch;
+}
+.pg-boq-samples .xl-tabs button {
+  line-height:1.2;
+  white-space:normal;
+  padding:12px 4px;
+  overflow-wrap:anywhere;
+}
+.pg-boq-samples .xl-tabs button[aria-selected=true]{background:var(--yel)}
+.pg-boq-samples main .xl-body {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+}
+.pg-boq-samples .xl-body .xl-side {
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
+  gap:0 36px;
+  margin-top:28px;
+}
+.pg-boq-samples .xl-side h4{grid-column:1/-1}
+.pg-boq-samples .xl-body .xl-note{margin:0}
+.pg-boq-samples .sheet-tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.pg-boq-samples .sheet-tools .sheet-open{margin:0;padding:13px 18px}
+.pg-boq-samples .sheet-tools .swipe{display:block;margin:0}
+.pg-boq-samples main .xl-grid{max-height:min(65vh,680px);scrollbar-color:var(--steel) var(--mist)}
+.pg-boq-samples main .xl-grid td,.pg-boq-samples main .xl-grid th{padding:11px 12px}
+.pg-boq-samples main .xl-grid th.n{text-align:right}
+.pg-boq-samples main .xl-grid td:first-child{white-space:normal;min-width:75px}
+.pg-boq-samples .xl-grid td.n{white-space:nowrap}
+.pg-boq-samples .sheet-choice{display:none}
+@media(max-width:1150px){
+  .pg-boq-samples main .xl[data-tabs] .xl-tabs{grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:8px}
+  .pg-boq-samples .xl-tabs button{border-radius:4px}
+}
+@media(max-width:760px){
+  .pg-boq-samples main .xl[data-tabs] .sheet-choice + .xl-tabs{display:none}
+  .pg-boq-samples .sheet-choice{display:grid;gap:6px;background:var(--asphalt);color:white;padding:14px 16px;font-size:15px}
+  .pg-boq-samples .sheet-choice select{min-width:0;width:100%;padding:12px;border-radius:var(--r);font:600 16px var(--body);background:white;color:var(--ink)}
+  .pg-boq-samples .xl-body .xl-side{display:block}
+  .pg-boq-samples .xl-body .xl-note{margin-top:18px}
+  .pg-boq-samples main .xl-panel{padding:16px 12px}
+  .pg-boq-samples main .xl-grid td,.pg-boq-samples main .xl-grid th{padding:9px 8px}
+  .pg-boq-samples main .xl-grid td:nth-child(2):not(.n){min-width:160px}
+  .pg-boq-samples main .xl-grid td:first-child{min-width:58px}
+  .pg-boq-samples .xl-grid th.n{min-width:110px}
+  .pg-boq-samples .xl-title{gap:12px;margin-bottom:16px}
+}
