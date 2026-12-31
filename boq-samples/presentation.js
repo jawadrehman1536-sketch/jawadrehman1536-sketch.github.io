@@ -1,7 +1,10 @@
 // Only watermarked excerpts are public. The original workbooks stay offline.
 (() => {
-  const panels = [...document.querySelectorAll('main .xl-panel')];
-  const sheets = [
+  const group = document.currentScript.dataset.book || 'samples';
+  const article = group.startsWith('article-');
+  const panels = article ? [document.querySelector('main .tbl')] : [...document.querySelectorAll('main .xl-panel')];
+  const ids = ['slope-boq','rate','slope-working','tunnels','revision','options','c-factor','reaches','pc1'];
+  const catalog = [
     ['Mashkhel–Panjgur · Section IV', 'Priced BOQ · Bill 4-E · 29 Oct 2024'],
     ['Muzaffarabad–Chakothi · S-3', 'Shotcrete rate analysis · NSI-1 · 2 Oct 2024'],
     ['Mashkhel–Panjgur · Section IV', 'Common soil measurement · Bill 4-E-1 · 29 Oct 2024'],
@@ -14,6 +17,20 @@
     ['Danasar · N-50', 'Site-wise estimate · Jun 2024'],
     ['Kohala–Muzaffarabad · S-2', 'Revised PC-I summary · 13 Mar 2025']
   ];
+  const isProject = group.startsWith('project-');
+  const worked = group === 'worked';
+  const source = group.replace(/^project-/,'');
+  const keys = panels.map(panel => ids.indexOf(article ? group.slice(8) : panel.id));
+  if (!isProject && !worked && keys.includes(-1)) return;
+  const sheets = panels.map((panel,i) => {
+    if (worked) return ['Illustrative workbook',panel.getAttribute('aria-label'),'Worked example with invented quantities and prices.'];
+    if (!isProject) return catalog[keys[i]];
+    const tab = panel.getAttribute('aria-label');
+    if (source === 'danasar-n50' && i === 1)
+      return ['Ground anchor walls',tab,'The workbook tab names RD 377+840. Its original heading refers to Pinjra Bridge (N-65), so the project attribution is unconfirmed.'];
+    const title = document.querySelector('main h1').textContent.trim();
+    return [title,tab+' · Worksheet excerpt',source==='nijaat-square-kabul' && i===0 ? catalog[5][2] : ''];
+  });
   const modal = document.createElement('dialog');
   modal.className = 'original-view';
   modal.setAttribute('aria-labelledby','original-title');
@@ -26,11 +43,14 @@
     <p class="source-note" hidden></p>
     <div class="paper" tabindex="0" role="region" aria-label="Original worksheet preview"><img draggable="false" alt=""><span role="status"></span></div>
     <div class="view-foot">For portfolio review only. Thank you for respecting project confidentiality.</div>`;
+  if (group !== 'samples') modal.querySelector('.steps').className='preview-steps';
   document.body.append(modal);
   const get = s => modal.querySelector(s);
   const paper = get('.paper'), image = get('img'), status = get('[role=status]');
   const [prev,next,minus,plus,page,width,close] = modal.querySelectorAll('button');
+  if (sheets.length===1) get('.preview-steps, .steps').hidden = true;
   const points = new Map();
+  const previews = [];
   let current = 0, mode = 'width', lastTap, start, movement;
   function fitWidth() { return paper.clientWidth; }
   function fitPage() { return Math.min(fitWidth(), (paper.offsetHeight-1) * image.naturalWidth / image.naturalHeight); }
@@ -67,7 +87,7 @@
     const [title,details,note] = sheets[i];
     get('strong').textContent=title;
     get('.identity span').textContent=details;
-    get('.steps span').textContent=(i+1)+' / '+sheets.length;
+    get('.preview-steps span, .steps span').textContent=(i+1)+' / '+sheets.length;
     get('.source-note').textContent=note || '';
     get('.source-note').hidden=!note;
     prev.disabled=i===0;
@@ -83,7 +103,7 @@
     };
     image.onerror=()=>{ status.textContent='Preview unavailable. Please use the table below.'; };
     if (!modal.open) modal.showModal();
-    image.src=panels[i].querySelector('.preview-btn img').src;
+    image.src=previews[i];
   }
   prev.onclick=()=>show(current-1);
   next.onclick=()=>show(current+1);
@@ -130,10 +150,12 @@
   paper.ondblclick=e=>{if(e.sourceCapabilities && !e.sourceCapabilities.firesTouchEvents)toggle({x:e.clientX,y:e.clientY});};
   new ResizeObserver(()=>{if(modal.open && mode!=='manual')fit(mode);}).observe(paper);
   panels.forEach((panel,i) => {
-    const grid = panel.querySelector('.xl-grid');
-    const headings = [...grid.querySelectorAll('thead th')].map(th => th.textContent);
-    for (const cell of grid.querySelectorAll('td')) cell.dataset.column = headings[cell.cellIndex];
-    grid.classList.add('labelled');
+    if (group === 'samples') {
+      const grid = panel.querySelector('.xl-grid');
+      const headings = [...grid.querySelectorAll('thead th')].map(th => th.textContent);
+      for (const cell of grid.querySelectorAll('td')) cell.dataset.column = headings[cell.cellIndex];
+      grid.classList.add('labelled');
+    }
     if (!modal.showModal) return;
     const button = document.createElement('button');
     button.type = 'button';
@@ -143,10 +165,20 @@
     thumb.draggable = false;
     thumb.loading = 'lazy';
     thumb.alt = '';
-    thumb.src = i===4 ? '/boq-samples/comparison.webp' : '/boq-samples/preview-' + (i+1) + '.webp';
-    button.append(thumb,'Original preview');
+    thumb.src = isProject || worked
+      ? '/boq-samples/excerpts/'+source+'-'+(i+1)+'.webp'
+      : keys[i]===4 ? '/boq-samples/comparison.webp' : '/boq-samples/preview-'+(keys[i]+1)+'.webp';
+    previews[i] = thumb.src;
+    button.append(thumb,worked ? 'Example preview' : 'Original preview');
     button.oncontextmenu = e => e.preventDefault();
     button.onclick = () => show(i);
-    panel.querySelector('.sheet-tools').prepend(button);
+    const tools = panel.querySelector('.sheet-tools');
+    if (tools) tools.prepend(button);
+    else {
+      const row = document.createElement('div');
+      row.className = 'sheet-tools excerpt-tools';
+      row.append(button);
+      (article ? panel : panel.querySelector('.xw-grid')).before(row);
+    }
   });
 })();
