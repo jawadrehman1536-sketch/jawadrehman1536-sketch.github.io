@@ -1,0 +1,65 @@
+/* BOQ sample book only */
+.page-head .in {padding-block:clamp(24px,3vw,44px)}
+.page-head .lead {margin-top:10px}
+.page-head .actions {margin-top:16px}
+@media(min-width:900px){
+  .page-head .txt {display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 24px}
+  .page-head .actions {grid-column:2;grid-row:1/3;margin:0}
+}
+.page-head + .sec {padding-top:clamp(20px,3vw,40px)}
+body.has-sheets main .xl .xl-tabs button {font-size:14px;padding:12px 6px;line-height:1.3;text-wrap:balance}
+body.has-sheets main .xl .xl-tabs button[aria-selected=true]{color:var(--ink)}
+.xl-title h3 {font-size:clamp(21px,2vw,29px);line-height:1.22}
+.sheet-tools .preview-btn,.sheet-tools .sheet-open,.original-bar button {
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font:600 15px/1.2 var(--body);min-height:46px;border-radius:4px;padding:0 16px
+}
+.sheet-tools .preview-btn {background:var(--asphalt);color:white;border:none}
+.preview-btn img {width:26px;height:32px;object-fit:cover;object-position:top;pointer-events:none;background:white}
+.sheet-tools .preview-btn:hover {background:#37434a}
+body.has-sheets .sheet-tools {gap:10px;margin-bottom:18px}
+body.has-sheets main .xl-grid th {color:#fff;background:#28343b;font-size:14px;z-index:1}
+main .xl-grid tbody tr:nth-child(even):not(:hover){background:#f6f8f9}
+main .xl-grid tbody td:last-child {font-weight:600}
+main .xl-grid tfoot td {box-shadow:inset 0 2px var(--yel)}
+.xl-src {border-top:1px solid var(--line);padding-top:14px}
+html:has(.original-view[open]) {overflow:hidden}
+.original-view {border:none;padding:0;width:min(1100px,100%);max-width:100%;height:94vh;height:94dvh;max-height:100%;background:#e7ebed;border-radius:6px}
+.original-view[open] {display:flex;flex-direction:column}
+.original-view::backdrop {background:#10171ad9}
+.original-bar {display:flex;gap:8px;align-items:center;padding:10px 14px;background:var(--asphalt);color:white;flex-wrap:wrap}
+.original-bar strong {margin-right:auto;font-size:16px;line-height:1.35}
+.original-bar button {background:transparent;color:white;border:1px solid #819096;min-width:44px;padding:0 12px}
+.original-bar button:disabled {opacity:.45}
+.original-bar button:last-child {background:var(--yel);color:var(--ink);border:none}
+.paper {overflow:auto;overscroll-behavior:contain;padding:14px;user-select:none;-webkit-touch-callout:none}
+.paper img {display:block;max-width:none;pointer-events:none;box-shadow:0 2px 10px #19263324}
+@media(max-width:760px){
+  .original-view {height:100dvh;border-radius:0}
+  .original-bar {padding:10px;gap:6px}
+  .original-bar strong {width:100%}
+  .original-bar button {padding:0 8px}
+  .original-bar button:last-child {margin-left:auto}
+  .paper {padding:5px}
+  body.has-sheets .sheet-tools {display:grid;grid-template-columns:1.3fr 1fr;gap:6px}
+  body.has-sheets .sheet-tools button {padding:6px;font-size:14px;gap:6px}
+  .sheet-tools .swipe {grid-column:1/-1}
+  body.has-sheets main .xl-grid.labelled {max-height:68vh;max-height:68dvh}
+  .labelled :is(table,tbody,tfoot) {display:block}
+  .labelled thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .labelled tr {display:block;padding:10px 12px;border-bottom:1px solid #b9c4ca}
+  body.has-sheets main .xl-grid.labelled tr td:not(:empty) {
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0;
+    border:0;padding:4px 0;white-space:normal;overflow-wrap:anywhere;position:static;box-shadow:none
+  }
+  .labelled td:empty {display:none}
+  .labelled td::before {content:attr(data-column);color:#475760;font-size:13px;flex:0 1 44%;text-align:left}
+  .labelled td:not(.n):nth-child(2):not([data-column="Unit"])::before,.labelled tfoot td:not(.n)::before {display:none}
+  .labelled td:first-child {font-weight:600}
+  .labelled .strong {background:var(--mist)}
+  .labelled tfoot {background:#ffe48f}
+  .labelled td.n:last-child {margin-top:4px;border-top:1px solid var(--line)!important}
+  .xl-body .bars li {gap:4px 8px;font-size:14px}
+}
+@media(max-width:380px){.preview-btn img{display:none}}
+@media print {.original-view,.preview-btn{display:none!important}}
