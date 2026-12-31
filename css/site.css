@@ -405,6 +405,7 @@ form.inquiry .wa-send{background:#0E7A3F}form.inquiry .wa-send:hover{background:
   }
   .journeys-nav .btn,.menu-btn{padding-inline:10px}
 }
+@media screen and (620px < width <= 760px){.site-head .brand small{white-space:normal;text-wrap:balance}}
 @media screen and (max-width:620px){.wa{top:11px}}
 @media screen and (max-width:420px){
   .site-head .wrap{padding-left:12px;padding-right:62px;gap:6px}
