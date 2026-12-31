@@ -56,7 +56,7 @@ ul,ol{margin:0;padding:0}
 @media(max-width:480px){.brand{font-size:18px}.brand small{font-size:11px;line-height:1.25;white-space:normal;max-width:130px}} /* two short lines on a phone */
 @media(max-width:1040px){
   .main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;color:var(--ink);flex-direction:column;gap:0;padding:4px var(--px) 20px;font:500 18px/1.2 var(--body);box-shadow:0 24px 40px rgba(20,23,26,.2)}
-  .main-nav.open{display:flex}.main-nav a{padding:15px 0;border-bottom:1px solid var(--line)}.menu-btn{display:inline-flex}
+  .main-nav.open{display:flex;max-height:calc(100vh - 100%);max-height:calc(100dvh - 100%);overflow-y:auto;overscroll-behavior-y:contain}.main-nav a{padding:15px 0;border-bottom:1px solid var(--line)}.menu-btn{display:inline-flex}
 }
 @media(max-width:620px){.site-head .wrap{gap:10px;height:66px}.journeys-nav .btn:not(.hire){display:none}}
 

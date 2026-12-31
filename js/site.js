@@ -212,6 +212,10 @@
       first.focus({ preventScroll: true });
     };
     const show = (on) => {
+      if (on && mb && nav && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        mb.setAttribute('aria-expanded', 'false');
+      }
       chat.hidden = !on; open.hidden = on; open.setAttribute('aria-expanded', String(on));
       if (on) view('pick'); else open.focus();
     };
