@@ -1,0 +1,10 @@
+.pg-us .us-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,42px)}
+.pg-us .us-grid .xl-panel{display:flex;flex-direction:column;padding:0;border:1px solid var(--line);min-width:0}
+.pg-us .sheet-tools .preview-btn{display:flex;flex-direction:column;width:100%;height:auto;gap:0;padding:0 0 14px;border-radius:0;font-size:16px}
+.pg-us .preview-btn img{display:block;width:100%;height:clamp(160px,21vw,305px);object-fit:contain;padding:14px;margin-bottom:13px;background:#fff;border-bottom:3px solid var(--yel)}
+.pg-us .us-copy{padding:clamp(18px,2vw,28px)}
+.pg-us .us-label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--soft);margin:0 0 9px}
+.pg-us .us-copy h3{font-size:clamp(22px,2vw,29px)}
+.pg-us .us-copy h3+p{margin:10px 0 0;color:var(--soft)}
+.pg-us .us-note{margin:32px 0 0;color:var(--soft)}
+@media(max-width:740px){.pg-us .us-grid{grid-template-columns:1fr}.pg-us .preview-btn img{height:clamp(155px,54vw,280px)}}
