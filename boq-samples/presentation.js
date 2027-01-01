@@ -2,7 +2,8 @@
 (() => {
   const group = document.currentScript.dataset.book || 'samples';
   const article = group.startsWith('article-');
-  const panels = article ? [document.querySelector('main .tbl')] : [...document.querySelectorAll('main .xl-panel')];
+  const embedded = document.currentScript.hasAttribute('data-embedded');
+  const panels = embedded ? [...document.querySelectorAll('#usa-samples .usa-entry')] : article ? [document.querySelector('main .tbl')] : [...document.querySelectorAll('main .xl-panel')];
   const ids = ['slope-boq','rate','slope-working','tunnels','revision','options','c-factor','reaches','pc1'];
   const catalog = [
     ['Mashkhel–Panjgur · Section IV', 'Priced BOQ · Bill 4-E · 29 Oct 2024'],
@@ -28,7 +29,7 @@
     const tab = panel.getAttribute('aria-label');
     if (source === 'danasar-n50' && i === 1)
       return ['Ground anchor walls',tab,'The workbook tab names RD 377+840. Its original heading refers to Pinjra Bridge (N-65), so the project attribution is unconfirmed.'];
-    const title = document.querySelector('main h1').textContent.trim();
+    const title = embedded ? 'USA takeoff samples' : document.querySelector('main h1').textContent.trim();
     if (source === 'us-samples') {
       const type = panel.querySelector('.us-label').textContent.includes('Drawing markup') ? 'Drawing markup' : 'Takeoff sheet';
       return [title, tab+' · '+type, ''];
@@ -47,7 +48,11 @@
     <p class="source-note" hidden></p>
     <div class="paper" tabindex="0" role="region" aria-label="Original worksheet preview"><img draggable="false" alt=""><span role="status"></span></div>
     <div class="view-foot">For portfolio review only. Thank you for respecting project confidentiality.</div>`;
-  if (group !== 'samples') modal.querySelector('.steps').className='preview-steps';
+  if (embedded) {
+    modal.querySelector('strong').id = 'usa-preview-title';
+    modal.setAttribute('aria-labelledby','usa-preview-title');
+  }
+  if (!embedded && group !== 'samples') modal.querySelector('.steps').className='preview-steps';
   document.body.append(modal);
   const get = s => modal.querySelector(s);
   const paper = get('.paper'), image = get('img'), status = get('[role=status]');
@@ -194,6 +199,17 @@
       grid.classList.add('labelled');
     }
     if (!modal.showModal) return;
+    if (embedded) {
+      const link = panel.querySelector('a');
+      previews[i] = link.querySelector('img').src;
+      link.setAttribute('aria-haspopup','dialog');
+      link.addEventListener('click', e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        show(i);
+      });
+      return;
+    }
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'preview-btn';
