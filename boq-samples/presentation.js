@@ -119,6 +119,21 @@
     mode='manual';
     zoom(w,origin,target);
   }
+  const sampleTools = document.querySelector('script[src*="/boq-samples/catalog.js"]');
+  function nearby(i, step) {
+    do { i+=step; } while (panels[i]?.closest('.catalog-skip'));
+    return i;
+  }
+  if (sampleTools) {
+    const tools = document.createElement('div');
+    tools.className = 'read-tools';
+    tools.innerHTML = '<button type="button">Zoom 200%</button><span>Double-tap to zoom. Drag to move.</span>';
+    tools.firstChild.onclick = () => {
+      mode='manual';
+      zoom(fitWidth()*2);
+    };
+    paper.before(tools);
+  }
   function show(i) {
     if (i<0 || i>=sheets.length) return;
     current=i;
@@ -130,8 +145,8 @@
     get('.preview-steps span, .steps span').textContent=(i+1)+' / '+sheets.length;
     get('.source-note').textContent=note || '';
     get('.source-note').hidden=!note;
-    prev.disabled=i===0;
-    next.disabled=i===sheets.length-1;
+    prev.disabled=nearby(i,-1)<0;
+    next.disabled=nearby(i,1)>=sheets.length;
     image.alt=title+' — '+details;
     status.textContent='Loading preview…';
     image.style.visibility='hidden';
@@ -142,6 +157,7 @@
       image.style.aspectRatio = crop ? (summaryWidth(current) || image.naturalWidth)+' / '+(summaryHeight(current) || image.naturalHeight) : '';
       image.style.objectFit = crop ? 'cover' : '';
       image.style.objectPosition = crop ? 'left top' : '';
+      if (sampleTools) modal.classList.toggle('short-sheet',image.naturalHeight/image.naturalWidth < 0.46);
       image.style.visibility='visible';
       fit('width');
     };
@@ -149,8 +165,8 @@
     if (!modal.open) modal.showModal();
     image.src=previews[i];
   }
-  prev.onclick=()=>show(current-1);
-  next.onclick=()=>show(current+1);
+  prev.onclick=()=>show(nearby(current,-1));
+  next.onclick=()=>show(nearby(current,1));
   minus.onclick=()=>changeZoom(image.clientWidth/1.4);
   plus.onclick=()=>changeZoom(image.clientWidth*1.4);
   page.onclick=()=>fit('page');
