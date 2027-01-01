@@ -54,12 +54,35 @@
   let current = 0, mode = 'width', lastTap, start, movement;
   // Keep the bordered summary and equal side margins in both Kashmir Highway layouts.
   function summaryWidth(i) {
+    if (source === 'nijaat-square-kabul' && i === 0) return 1566;
     if (source === 'kashmir-highway' && i === 1) return 1271;
     if (!isProject && !worked && keys[i] === 4) return 1250;
     return 0;
   }
+  function summaryHeight(i) {
+    if (source === 'nha-office-murree' && i === 0) return 1519;
+    if (source === 'lower-topa-rest-area' && i === 2) return 1517;
+    return 0;
+  }
+  // The office BQ has a wider bordered section at the bottom. Cover only
+  // the isolated notes in the right margin, relative to the sheet size.
+  const officeSheet = i => source === 'nha-residential-complex' && i === 2;
+  if (source === 'nha-residential-complex') {
+    const sheet = document.createElement('div');
+    Object.assign(sheet.style, {position:'relative', margin:'auto', flex:'none'});
+    image.before(sheet);
+    sheet.append(image);
+    image.style.display='block';
+    const mask = document.createElement('span');
+    mask.setAttribute('aria-hidden','true');
+    Object.assign(mask.style, {position:'absolute', top:'31%', bottom:'53%', left:'79%', right:'0', background:'white', pointerEvents:'none'});
+    sheet.append(mask);
+    mask.hidden=true;
+    const updateMask = () => { mask.hidden = !officeSheet(current); };
+    image.addEventListener('load',updateMask);
+  }
   function fitWidth() { return paper.clientWidth; }
-  function fitPage() { return Math.min(fitWidth(), (paper.offsetHeight-1) * (summaryWidth(current) || image.naturalWidth) / image.naturalHeight); }
+  function fitPage() { return Math.min(fitWidth(), (paper.offsetHeight-1) * (summaryWidth(current) || image.naturalWidth) / (summaryHeight(current) || image.naturalHeight)); }
   function zoom(value, from, to = from) {
     if (!image.naturalWidth || !modal.open) return;
     const old = image.getBoundingClientRect();
@@ -104,10 +127,10 @@
     get('output').value='';
     image.onload=()=>{
       status.textContent='';
-      const crop = summaryWidth(current);
-      image.style.aspectRatio = crop ? crop+' / '+image.naturalHeight : '';
+      const crop = summaryWidth(current) || summaryHeight(current);
+      image.style.aspectRatio = crop ? (summaryWidth(current) || image.naturalWidth)+' / '+(summaryHeight(current) || image.naturalHeight) : '';
       image.style.objectFit = crop ? 'cover' : '';
-      image.style.objectPosition = crop ? 'left center' : '';
+      image.style.objectPosition = crop ? 'left top' : '';
       image.style.visibility='visible';
       fit('width');
     };
@@ -176,6 +199,9 @@
     thumb.loading = 'lazy';
     thumb.alt = '';
     if (summaryWidth(i)) thumb.style.objectPosition = 'left top';
+    if (source === 'nijaat-square-kabul' && i === 0) thumb.style.clipPath='inset(0 5% 0 0)';
+    if (source === 'lower-topa-rest-area' && i === 2) thumb.style.clipPath='inset(0 0 12.5% 0)';
+    if (officeSheet(i)) thumb.style.clipPath='inset(0 22% 0 0)';
     thumb.src = isProject || worked
       ? '/boq-samples/excerpts/'+source+'-'+(i+1)+'.webp'
       : keys[i]===4 ? '/boq-samples/comparison.webp' : '/boq-samples/preview-'+(keys[i]+1)+'.webp';
