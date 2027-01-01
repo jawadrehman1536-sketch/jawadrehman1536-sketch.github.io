@@ -31,6 +31,28 @@
 <link rel="stylesheet" href="/css/home-estimates.css?v=1">
 <link rel="stylesheet" href="/css/home-trace.css?v=1">
 <script src="/js/home-trace.js?v=1" defer></script>
+<style>
+.hero-in .hero-types,.hero-in .hero-services{
+  display:flex;flex-wrap:wrap;row-gap:5px;overflow:hidden;list-style:none;
+  font-weight:600;line-height:1.45;text-shadow:0 1px 4px #14171a;
+}
+.hero-in .hero-types{margin-bottom:14px;color:var(--yel);text-transform:uppercase;letter-spacing:.085em;font-size:14px}
+.hero-in .hero-services{margin-bottom:25px;font-size:16px}
+.hero-in p{margin-bottom:18px}
+.hero-in li{position:relative}
+.hero-in .hero-types li{margin-right:22px}
+.hero-in .hero-services li{margin-right:25px}
+.hero-in li:last-child{margin-right:0}
+.hero-in li::before{content:"";position:absolute;top:50%;transform:translateY(-50%);background:var(--yel)}
+.hero-in .hero-types li::before{left:-13px;width:4px;height:4px;border-radius:50%}
+.hero-in .hero-services li::before{left:-13px;width:1px;height:.85em}
+@media(max-width:900px){
+  .hero-in{padding-top:100px}
+  .hero-in .hero-types{font-size:12px;letter-spacing:.055em}
+  .hero-in .hero-services{font-size:14px;margin-bottom:20px}
+  .hero-in p{font-size:16px;margin:14px 0}
+}
+</style>
 </head>
 <body class="has-sheets pg-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -44,8 +66,10 @@
 <section class="hero" data-hero>
 <video class="hero-video" muted playsinline preload="none" poster="/video/imdc_curve.webp" aria-label="Drone video: N-75 Murree road"><source src="/video/imdc_curve-m.mp4" type="video/mp4" media="(max-width: 800px)"><source src="/video/imdc_curve.mp4" type="video/mp4" media="(min-width: 801px)"></video>
 <div class="wrap hero-in">
+<ul class="hero-types" aria-label="Project types"><li>Roads</li><li>Highways</li><li>Bridges</li><li>Tunnels</li><li>Buildings</li></ul>
 <h1>Construction Estimator &amp; Quantity Surveyor</h1>
 <p>I help contractors, consultants and developers turn construction drawings into accurate quantity takeoffs, detailed BOQs and tender-ready cost estimates for infrastructure and building projects.</p>
+<ul class="hero-services" aria-label="Services"><li>Quantity Takeoffs</li><li>BOQ Preparation</li><li>Cost Estimation</li><li>Rate Analysis</li><li>Tender Support</li></ul>
 <div class="actions"><a class="btn yel" href="/work-with-me/">Request a Quote</a><a class="btn glass" href="/projects/">Explore My Work</a></div>
 </div>
 <div class="hero-sites"><div class="wrap"><button type="button" data-src="/video/imdc_curve.mp4" data-src-m="/video/imdc_curve-m.mp4" data-poster="/video/imdc_curve.webp" aria-pressed="true"><svg viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true"><rect width="0" height="2"/></svg><b>N-75 Murree road</b><span>Retaining wall on a bend</span></button><button type="button" data-src="/video/mzd_river.mp4" data-src-m="/video/mzd_river-m.mp4" data-poster="/video/mzd_river.webp" aria-pressed="false"><svg viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true"><rect width="0" height="2"/></svg><b>Muzaffarabad S-3</b><span>Rock cut above the river</span></button><button type="button" data-src="/video/kayal_gorge.mp4" data-src-m="/video/kayal_gorge-m.mp4" data-poster="/video/kayal_gorge.webp" aria-pressed="false"><svg viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true"><rect width="0" height="2"/></svg><b>Kayal gorge, KKH</b><span>Below the bridge</span></button><button type="button" class="hero-pause" aria-pressed="false">Pause</button></div></div>
