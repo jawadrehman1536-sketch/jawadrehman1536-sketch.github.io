@@ -74,7 +74,7 @@
   nav.id = 'categories';
   nav.className = 'wrap';
   nav.setAttribute('aria-label','Sample categories');
-  nav.innerHTML = '<div class="sample-controls"><label for="find-sample">Browse samples</label><input type="search" id="find-sample" placeholder="Search by trade, project or sample"><button type="button">Reset</button></div><div class="sample-filters"></div><p role="status"></p>';
+  nav.innerHTML = '<div class="sample-controls"><label for="find-sample">Browse samples</label><input type="search" id="find-sample" placeholder="Search samples"><button type="button">Reset</button></div><div class="sample-filters"></div><p role="status"></p>';
   one('.page-head').after(nav);
   const input = nav.querySelector('input');
   const filters = nav.querySelector('.sample-filters');
