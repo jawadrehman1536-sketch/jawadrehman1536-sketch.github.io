@@ -1,0 +1,43 @@
+/* Only the homepage drawing example. */
+.home-trace{scroll-margin-top:80px}
+.home-trace .sec-head{align-items:center;gap:18px 30px}
+.home-trace .sec-head p{max-width:none}
+.home-trace .trace{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:clamp(20px,2.5vw,36px);align-items:stretch}
+.home-trace .trace-fig{position:static;display:flex;flex-direction:column;min-width:0}
+.home-trace .trace-tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:12px;font-weight:600}
+.home-trace .trace-tools button{border:0;background:none;color:var(--ink);font:600 15px var(--body);padding:9px 0;cursor:pointer}
+.home-trace .art img{display:block;height:auto}
+.home-trace .pin:focus-visible circle{stroke:var(--ink);stroke-width:10px}
+.home-trace .trace-fig figcaption{margin:10px 0 16px;font-size:14px}
+.home-trace .trace-options:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto}
+.home-trace .trace-options button{display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;padding:12px 4px;background:var(--mist);border:1px solid var(--line);border-radius:var(--r);font:600 15px/1.2 var(--body);color:var(--ink)}
+.home-trace .trace-options span,.home-trace .ti-head .n{display:grid;place-items:center;border-radius:50%;background:var(--ink);color:white;width:24px;height:24px;font:700 14px var(--body)}
+.home-trace .trace-options button:hover{border-color:var(--ink)}
+.home-trace .trace-options [aria-pressed=true]{background:var(--asphalt);border-color:var(--asphalt);color:white}
+.home-trace .trace-options [aria-pressed=true] span,.home-trace .ti-head .n{background:var(--yel);color:var(--ink)}
+.home-trace .trace-list{min-width:0}
+.home-trace .ti{cursor:auto;border:1px solid var(--line);background:var(--mist);padding:0;overflow:hidden}
+.home-trace .ti:not([hidden]){display:flex;flex-direction:column}
+.home-trace .ti-head{align-items:center;margin:0;background:var(--asphalt);padding:18px 22px;color:white}
+.home-trace .ti-head b{font-size:clamp(17px,1.5vw,21px)}
+.home-trace .ti dl{display:grid;grid-template-columns:32% minmax(0,1fr);gap:0;padding:0 22px;font-size:16px;flex:1;align-content:stretch}
+.home-trace .ti dt,.home-trace .ti dd{padding:14px 0;border-bottom:1px solid #d4dcdf;align-content:center}
+.home-trace .ti dt{font-size:14px;font-weight:600;padding-right:12px}
+.home-trace .ti :is(dt,dd):last-of-type{border:0}
+.home-trace .ti .boq{margin:0;flex-direction:column;gap:5px;background:#fff4ce;padding:16px 22px;border-top:1px solid #efd37b;color:var(--ink);font-size:15px}
+.home-trace .ti .boq strong{font-size:clamp(23px,2vw,30px)}
+@media(max-width:960px){
+ .home-trace .trace{grid-template-columns:minmax(0,1fr);gap:16px}
+ .home-trace .sec-head{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:600px){
+ .home-trace .trace-options button{flex-direction:column;font-size:14px;gap:6px;padding:9px 2px}
+ .home-trace .trace-tools{font-size:14px}
+ .home-trace .trace-tools button{font-size:14px}
+ .home-trace .pin circle{r:65px}
+ .home-trace .pin text{font-size:74px}
+ .home-trace .ti dl{grid-template-columns:minmax(0,1fr);padding:0 16px;font-size:15px}
+ .home-trace .ti dt{padding:12px 0 2px;border:0;font-size:14px}
+ .home-trace .ti dd{padding:0 0 12px}
+ .home-trace .ti-head,.home-trace .ti .boq{padding:15px 16px}
+}

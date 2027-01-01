@@ -29,6 +29,8 @@
 <script src="/boq-samples/presentation.js?v=3" data-book="book" defer></script>
 <link rel="stylesheet" href="/css/selected-projects.css?v=2">
 <link rel="stylesheet" href="/css/home-estimates.css?v=1">
+<link rel="stylesheet" href="/css/home-trace.css?v=1">
+<script src="/js/home-trace.js?v=1" defer></script>
 </head>
 <body class="has-sheets pg-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -167,13 +169,19 @@
 </section></div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-<div class="sec-head"><div><h2>Follow a line from the drawing to its price</h2><p>Select a number on the drawing. You see what was measured, how it was scaled, and what it costs. From Mashkhel–Panjgur road and tunnel: Slope protection, Bill 4-E.</p></div><a class="btn yel" href="/projects/mashkhel-panjgur/#trace">See all nine items</a></div>
-<div class="trace" data-trace>
-<figure class="trace-fig"><div class="art"><img src="/img/drawings/mp_template_p002.webp" loading="lazy" width="1800" height="1147" alt="Slope protection, typical section with soil nailing, with numbered callouts">
+<section class="sec home-trace" id="drawing-to-price"><div class="wrap">
+<div class="sec-head"><div><h2>Follow a line from the drawing to its price</h2><p>Mashkhel–Panjgur road and tunnel &middot; Slope protection &middot; Bill 4-E</p></div><a class="btn yel" href="/projects/mashkhel-panjgur/#trace">See all nine items</a></div>
+<div class="trace" data-home-trace>
+<figure class="trace-fig"><div class="trace-tools"><span>Select a numbered item</span><button hidden type="button" class="textlink" data-zoom="/img/drawings/mp_template_p002.webp" data-caption="Bill 4-E">Enlarge drawing</button></div>
+<div class="art"><img src="/img/drawings/mp_template_p002.webp" loading="lazy" width="1800" height="1147" alt="Slope protection, typical section with soil nailing, with numbered callouts">
 <svg class="pins" viewBox="0 0 1800 1147" aria-hidden="false"><g class="pin" data-n="1" tabindex="0" role="button" aria-label="Callout 1: SHOT CRETE (300 mm thick on the waler detail)"><circle cx="594" cy="350" r="40"/><text x="594" y="351">1</text></g><g class="pin" data-n="3" tabindex="0" role="button" aria-label="Callout 3: Soil nails, 4.0 m long at 20 degrees, 2.0 m apart down the face"><circle cx="801" cy="774" r="40"/><text x="801" y="775">3</text></g><g class="pin" data-n="4" tabindex="0" role="button" aria-label="Callout 4: DEEP DRAIN, 10.0 m at 15 degrees"><circle cx="927" cy="923" r="40"/><text x="927" y="924">4</text></g></svg></div>
-<figcaption>Select a number to see how that line on the drawing became a BOQ amount. Drawing by the design team, title block removed.</figcaption></figure>
-<div class="trace-list"><article class="ti" data-n="1">
+<figcaption>Drawing by the design team, title block removed.</figcaption>
+<div class="trace-options" role="group" aria-label="Bill 4-E items" hidden>
+<button type="button" data-item="1" aria-controls="price-1"><span>1</span>Shotcrete</button>
+<button type="button" data-item="3" aria-controls="price-3"><span>3</span>Soil nails</button>
+<button type="button" data-item="4" aria-controls="price-4"><span>4</span>Deep drain</button>
+</div></figure>
+<div class="trace-list" aria-live="polite" aria-atomic="true"><article class="ti" id="price-1" data-n="1">
 <div class="ti-head"><span class="n">1</span><div><b>Shotcrete</b></div></div>
 <dl>
 <dt>On the drawing</dt><dd>SHOT CRETE (300 mm thick on the waler detail)</dd>
@@ -182,7 +190,7 @@
 <dt>All four classes</dt><dd>Common 2,264.127, Soft 1,006.279, Medium 1,006.279, Hard 754.709</dd>
 </dl>
 <div class="boq"><span>BOQ NSI-1: 5,031.394 CM × Rs 52,800.00</span><strong>Rs 265,657,590</strong></div>
-</article><article class="ti" data-n="3">
+</article><article class="ti" id="price-3" data-n="3">
 <div class="ti-head"><span class="n">3</span><div><b>Soil nails, 25 mm, 4 m long</b></div></div>
 <dl>
 <dt>On the drawing</dt><dd>Soil nails, 4.0 m long at 20 degrees, 2.0 m apart down the face</dd>
@@ -191,7 +199,7 @@
 <dt>All four classes</dt><dd>Common 1,050.030, Soft 770.022, Medium 1,633.380, Hard 350.010</dd>
 </dl>
 <div class="boq"><span>BOQ NSI-3: 3,803.442 Nos × Rs 23,678.00</span><strong>Rs 90,057,900</strong></div>
-</article><article class="ti" data-n="4">
+</article><article class="ti" id="price-4" data-n="4">
 <div class="ti-head"><span class="n">4</span><div><b>Deep drain drilling</b></div></div>
 <dl>
 <dt>On the drawing</dt><dd>DEEP DRAIN, 10.0 m at 15 degrees</dd>
