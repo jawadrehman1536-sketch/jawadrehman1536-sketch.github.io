@@ -10,7 +10,7 @@
     ['Mashkhel–Panjgur · Section IV', 'Common soil measurement · Bill 4-E-1 · 29 Oct 2024'],
     ['Khwazakhela–Besham Expressway', 'Tunnel cost per metre · 7 Mar 2024'],
     ['Kashmir Highway · River Jhelum', 'Estimate comparison · Bills 1 to 7',
-      'Read the three figures from left to right as the earlier estimate, revised estimate and change in PKR. Parentheses indicate a decrease.'],
+      'This preview shows the earlier estimate. The comparison table includes the revised estimate and the change in PKR.'],
     ['Nijaat Square · Kabul', 'Rough estimate · Five options · Jul 2024',
       'The original sheet labels the Afghan afghani “AFR”. The table uses its standard currency code, AFN. The amounts are unchanged.'],
     ['Pinjra Bridge · N-65', 'Material weightings · C-factor · 25 Oct 2023'],
@@ -52,8 +52,14 @@
   const points = new Map();
   const previews = [];
   let current = 0, mode = 'width', lastTap, start, movement;
+  // Keep the bordered summary and equal side margins in both Kashmir Highway layouts.
+  function summaryWidth(i) {
+    if (source === 'kashmir-highway' && i === 1) return 1271;
+    if (!isProject && !worked && keys[i] === 4) return 1250;
+    return 0;
+  }
   function fitWidth() { return paper.clientWidth; }
-  function fitPage() { return Math.min(fitWidth(), (paper.offsetHeight-1) * image.naturalWidth / image.naturalHeight); }
+  function fitPage() { return Math.min(fitWidth(), (paper.offsetHeight-1) * (summaryWidth(current) || image.naturalWidth) / image.naturalHeight); }
   function zoom(value, from, to = from) {
     if (!image.naturalWidth || !modal.open) return;
     const old = image.getBoundingClientRect();
@@ -98,6 +104,10 @@
     get('output').value='';
     image.onload=()=>{
       status.textContent='';
+      const crop = summaryWidth(current);
+      image.style.aspectRatio = crop ? crop+' / '+image.naturalHeight : '';
+      image.style.objectFit = crop ? 'cover' : '';
+      image.style.objectPosition = crop ? 'left center' : '';
       image.style.visibility='visible';
       fit('width');
     };
@@ -165,6 +175,7 @@
     thumb.draggable = false;
     thumb.loading = 'lazy';
     thumb.alt = '';
+    if (summaryWidth(i)) thumb.style.objectPosition = 'left top';
     thumb.src = isProject || worked
       ? '/boq-samples/excerpts/'+source+'-'+(i+1)+'.webp'
       : keys[i]===4 ? '/boq-samples/comparison.webp' : '/boq-samples/preview-'+(keys[i]+1)+'.webp';
