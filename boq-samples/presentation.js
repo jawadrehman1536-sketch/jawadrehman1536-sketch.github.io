@@ -29,6 +29,10 @@
     if (source === 'danasar-n50' && i === 1)
       return ['Ground anchor walls',tab,'The workbook tab names RD 377+840. Its original heading refers to Pinjra Bridge (N-65), so the project attribution is unconfirmed.'];
     const title = document.querySelector('main h1').textContent.trim();
+    if (source === 'us-samples') {
+      const type = panel.querySelector('.us-label').textContent.includes('Drawing markup') ? 'Drawing markup' : 'Takeoff sheet';
+      return [title, tab+' · '+type, ''];
+    }
     return [title,tab+' · Worksheet excerpt',source==='nijaat-square-kabul' && i===0 ? catalog[5][2] : ''];
   });
   const modal = document.createElement('dialog');
