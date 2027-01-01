@@ -3,7 +3,8 @@
   const group = document.currentScript.dataset.book || 'samples';
   const article = group.startsWith('article-');
   const embedded = document.currentScript.hasAttribute('data-embedded');
-  const panels = embedded ? [...document.querySelectorAll('#usa-samples .usa-entry')] : article ? [document.querySelector('main .tbl')] : [...document.querySelectorAll('main .xl-panel')];
+  const other = group === 'project-extra';
+  const panels = embedded ? [...document.querySelectorAll(other ? '#other-samples .usa-entry' : '#usa-samples .usa-entry')] : article ? [document.querySelector('main .tbl')] : [...document.querySelectorAll('main .xl-panel')];
   const ids = ['slope-boq','rate','slope-working','tunnels','revision','options','c-factor','reaches','pc1'];
   const catalog = [
     ['Mashkhel–Panjgur · Section IV', 'Priced BOQ · Bill 4-E · 29 Oct 2024'],
@@ -30,9 +31,10 @@
     if (source === 'danasar-n50' && i === 1)
       return ['Ground anchor walls',tab,'The workbook tab names RD 377+840. Its original heading refers to Pinjra Bridge (N-65), so the project attribution is unconfirmed.'];
     const title = embedded ? 'USA takeoff samples' : document.querySelector('main h1').textContent.trim();
-    if (source === 'us-samples') {
-      const type = panel.querySelector('.us-label').textContent.includes('Drawing markup') ? 'Drawing markup' : 'Takeoff sheet';
-      return [title, tab+' · '+type, ''];
+    if (source === 'us-samples' || other) {
+      const trade = panel.querySelector('.us-label').textContent.split('/').pop().trim();
+      const type = /drawing|schedule/i.test(trade) ? trade : 'Takeoff sheet';
+      return [other ? 'Civil, landscape and steel' : title, tab+' · '+type, ''];
     }
     return [title,tab+' · Worksheet excerpt',source==='nijaat-square-kabul' && i===0 ? catalog[5][2] : ''];
   });
@@ -49,8 +51,8 @@
     <div class="paper" tabindex="0" role="region" aria-label="Original worksheet preview"><img draggable="false" alt=""><span role="status"></span></div>
     <div class="view-foot">For portfolio review only. Thank you for respecting project confidentiality.</div>`;
   if (embedded) {
-    modal.querySelector('strong').id = 'usa-preview-title';
-    modal.setAttribute('aria-labelledby','usa-preview-title');
+    modal.querySelector('strong').id = other ? 'extra-preview-title' : 'usa-preview-title';
+    modal.setAttribute('aria-labelledby', modal.querySelector('strong').id);
   }
   if (!embedded && group !== 'samples') modal.querySelector('.steps').className='preview-steps';
   document.body.append(modal);

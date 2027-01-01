@@ -1,4 +1,4 @@
-#usa-samples{scroll-margin-top:72px;padding-top:clamp(32px,4vw,64px);border-top:1px solid var(--line)}
+.trade-title{margin:32px 0 18px;scroll-margin-top:110px}#other-samples,#usa-samples{scroll-margin-top:72px;padding-top:clamp(32px,4vw,64px);border-top:1px solid var(--line)}
 .usa-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .usa-entry a{display:flex;flex-direction:column;height:100%;padding:18px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:white}
 .usa-entry a:hover,.usa-entry a:focus-visible{border-color:var(--ink)}
