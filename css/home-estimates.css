@@ -1,0 +1,72 @@
+/* Homepage only. The full-screen sheet and original image viewers keep their own layout. */
+.estimate-showcase .sec-head{align-items:center;gap:20px 36px}
+.estimate-showcase .sec-head p{max-width:65ch}
+.estimate-showcase .xl{box-shadow:0 8px 26px rgba(20,23,26,.05)}
+.estimate-showcase .xl-title{align-items:center;gap:8px 18px}
+.estimate-showcase .xl-title .textlink{white-space:nowrap}
+body.has-sheets .estimate-showcase .sheet-tools{gap:10px;margin-bottom:16px}
+body.has-sheets .estimate-showcase .sheet-tools button{min-height:46px}
+body.has-sheets .estimate-showcase .xl-grid{border-radius:var(--r);max-height:none}
+body.has-sheets .estimate-showcase .xl-grid :is(td,th){padding:10px 12px;vertical-align:middle}
+.estimate-showcase .xl-grid th{background:#e9eef0;border-bottom:1px solid var(--steel)}
+.estimate-showcase .xl-grid tbody tr:nth-child(even):not(.strong,.more):not(:hover){background:#f8fafa}
+.estimate-showcase .xl-grid .n{font-variant-numeric:tabular-nums}
+.estimate-showcase .xl-grid tbody td:last-child.n{font-weight:600}
+.estimate-showcase #slope-boq :is(td,th):nth-child(3){text-align:center}
+.estimate-showcase .xl-grid tfoot td{font-size:15px}
+body.has-sheets .estimate-showcase .xl-body .xl-side{
+  grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px 32px;
+  margin:26px 0 0;align-items:start
+}
+.estimate-showcase .xl-side h4{font:600 19px/1.3 var(--head);margin:0}
+.estimate-showcase .bars{gap:10px}
+.estimate-showcase .bars li{grid-template-columns: minmax(130px,1.2fr) minmax(54px,2fr) minmax(112px,auto);align-items:center;gap:12px}
+.estimate-showcase .bars li svg{grid-column:2;grid-row:1;height:8px;border-radius:2px}
+.estimate-showcase .bars .bv{font-weight:600;text-align:right}
+.estimate-showcase .xl-side .xl-note{padding:16px 18px;background:var(--mist);border-left:3px solid var(--yel);line-height:1.55}
+.estimate-showcase .xl-src{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;overflow-wrap:anywhere}
+@media(min-width:981px){
+  body.has-sheets .estimate-showcase .xl-panel:not([hidden]){
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:24px
+  }
+  body.has-sheets .estimate-showcase .xl-panel .xl-body{display:contents}
+  .estimate-showcase .xl-panel :is(.xl-grid,.xl-side,.xl-src){grid-column:1/-1;min-width:0;width:100%}
+  .estimate-showcase .xl-title{flex-direction:column;align-items:flex-start;margin-bottom:20px}
+  body.has-sheets .estimate-showcase .sheet-tools{justify-content:flex-end;max-width:390px}
+  body.has-sheets .estimate-showcase .sheet-tools .swipe{flex-basis:100%;text-align:right}
+  body.has-sheets .estimate-showcase #slope-boq .xl-grid th.n{white-space:nowrap;min-width:105px}
+}
+@media(min-width:761px) and (max-width:1150px){
+  body.has-sheets main .estimate-showcase .xl[data-tabs]:not(.one) .xl-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:980px){
+  .estimate-showcase .sec-head{align-items:flex-start}
+  body.has-sheets .estimate-showcase .xl-body .xl-side{display:grid;grid-template-columns:1fr;gap:14px}
+  body.has-sheets .estimate-showcase .xl-side .xl-note{margin:0}
+}
+@media(max-width:760px){
+  .estimate-showcase .sec-head{flex-direction:column}
+  body.has-sheets .estimate-showcase .xl-title{align-items:flex-start;flex-direction:column;gap:10px}
+  .estimate-showcase .bars li{grid-template-columns:1fr auto;gap:5px 8px;font-size:14.5px}
+  .estimate-showcase .bars li svg{grid-column:1/-1;grid-row:2;height:6px}
+  .estimate-showcase .xl-side .xl-note{padding:12px}
+  body.has-sheets .estimate-showcase .xl-panel .sheet-tools{gap:8px}
+  body.has-sheets .estimate-showcase .xl-grid{max-height:65vh}
+  .estimate-showcase #slope-boq .xl-grid table{display:block}
+  .estimate-showcase #slope-boq thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .estimate-showcase #slope-boq :is(tbody,tfoot){display:block}
+  .estimate-showcase #slope-boq tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:10px 8px}
+  .estimate-showcase #slope-boq tbody tr{border-bottom:1px solid var(--line)}
+  body.has-sheets main .estimate-showcase #slope-boq .xl-grid tr td{
+    display:block;min-width:0;padding:0;border:0;text-align:left;position:static;white-space:normal
+  }
+  .estimate-showcase #slope-boq tbody td:nth-child(-n+2){grid-column:1/-1}
+  .estimate-showcase #slope-boq tbody td:first-child{font-weight:700}
+  .estimate-showcase #slope-boq tbody td:nth-child(n+3)::before{display:block;color:var(--soft);font-size:13px;font-weight:500}
+  .estimate-showcase #slope-boq tbody td:nth-child(3)::before{content:"Unit"}
+  .estimate-showcase #slope-boq tbody td:nth-child(4)::before{content:"Quantity"}
+  .estimate-showcase #slope-boq tbody td:nth-child(5)::before{content:"Rate (Rs)"}
+  .estimate-showcase #slope-boq tbody td:nth-child(6)::before{content:"Amount (Rs)"}
+  .estimate-showcase #slope-boq tfoot{position:sticky;bottom:0;background:#ffe48f}
+  body.has-sheets main .estimate-showcase #slope-boq .xl-grid tfoot tr td:empty{display:none}
+}
