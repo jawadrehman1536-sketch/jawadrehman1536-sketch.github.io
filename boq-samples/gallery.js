@@ -60,16 +60,59 @@
   "Reinforcement scheduled for foundations, columns and beams.",
   "Bar schedule for lintels, roof beams and shades.",
   "Reinforcing bars scheduled for roof work.",
-  "Summary of reinforcement weights."
+  "Summary of reinforcement weights.",
+  "Treated sill plate, stair counts and reinforced slab area.",
+  "One stair marked on the plan with its measured width.",
+  "Roof areas, flashing lengths, seamless gutter and downspout counts.",
+  "Highlighted foundation footprint and individual footing marks.",
+  "Framing area and member marks on the first floor plan.",
+  "Color-coded point counts across the framing plan.",
+  "Two floor areas highlighted with separate framing marks.",
+  "Post counts and sheathing entries with the marked floor outline.",
+  "Color-coded roof sections and individual framing elements.",
+  "Color-coded site zones measured in square feet.",
+  "Interior and exterior walls by height with gypsum board ceiling area.",
+  "Four exterior wall heights measured in linear feet.",
+  "Roof coverage measured for rated plywood sheathing.",
+  "Exterior wall lengths grouped by height and gypsum ceiling area.",
+  "Wall lengths, interior partitions and gypsum ceiling area.",
+  "Window and frame counts keyed to individual opening sizes.",
+  "Highlighted floor area with separate support and framing markers.",
+  "Two framing areas with distinct runs and point counts.",
+  "Steel and LVL beams, fascia, roof rafters and blocking.",
+  "Wood posts, steel columns, sheathing and anchor counts.",
+  "Joist spacing and lengths with headers and blocking.",
+  "Sill plate lengths, post counts and sheathing quantities.",
+  "Headers by length with joists and LVL blocking.",
+  "Removal quantities for paving, curbs, fencing and existing site features.",
+  "Pavement areas, sidewalk quantities and curb lengths.",
+  "Silt fence, trackout control mat and inlet protection.",
+  "Sign counts by type for temporary traffic control.",
+  "Storm pipe, water line, fittings, valves and drainage structures.",
+  "Crushed shell area and drain pipe length from the hardscape detail.",
+  "Tree and plant symbols matched to the planting quantity list.",
+  "Mainline, lateral lines, valves, fittings and irrigation heads.",
+  "Separate foundation zones and individual footing marks.",
+  "Marked slab, wall and beam quantities for the addition.",
+  "Roof zones with the structural member quantity list.",
+  "Highlighted roof deck and supporting members.",
+  "Separate linear measurements for railing and handrail finishes.",
+  "Wall runs, door and frame counts, and rail finishes.",
+  "Room-by-room measurements and opening counts.",
+  "Room perimeter measurements, doors and handrails.",
+  "Linear metal trim and painted column and beam areas.",
+  "A second elevation with metal trim, beam and column measurements."
 ];
   const one = s=>document.querySelector(s), all = s=>[...document.querySelectorAll(s)];
   const book=one('main .xl').closest('section');
   const source=[book,one('#usa-samples'),one('#other-samples')];
   const panels=all('main .xl [data-panel]');
   const tabs=all('main .xl [data-tab]');
-  const entries=all('main .usa-entry');
+  // Preserve quotation IDs for the original 70 samples, including the non-US trades.
+  const us=all('#usa-samples .usa-entry');
+  const entries=[...us.slice(0,32),...all('#other-samples .usa-entry'),...us.slice(32)];
   const dialogs=all('dialog.original-view');
-  if (dialogs.length!==3 || panels.length!==9 || entries.length!==61 || !one('.preview-btn')) return;
+  if (dialogs.length!==3 || panels.length!==9 || entries.length!==102 || !one('.preview-btn')) return;
   const labels=['All samples','BOQ & cost estimates','USA takeoffs','Civil & infrastructure','Landscape','Reinforcement & steel'];
   const keys=['All','BOQ','USA','Civil','Landscape','Steel'];
   const icons=['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M5 2h10l4 4v16H5zM8 9h8M8 13h8M8 17h5','M3 21V7l9-4v18M12 9h9v12H2M6 10h2m-2 4h2m8-1h1m-1 4h1','M2 10h20M4 10v10m16-10v10M4 17a8 8 0 0 1 16 0M3 6h18','M12 21V10M12 15Q2 15 3 4Q13 4 12 15M12 18Q22 18 21 8Q12 8 12 18','M4 3h16v4h-6v10h6v4H4v-4h6V7H4z'];
@@ -81,8 +124,8 @@
   const input=get('input'),grid=get('.results'),more=get('.more'),trades=get('.trades');
   const clean=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const items=[...panels,...entries].map((node,i)=>{
-    const cat=i<9?1:i<41?2:i<56?3:i<66?4:5;
-    const n=i-[0,0,9,41,56,66][cat]+1;
+    const cat=i>=70?2:i<9?1:i<41?2:i<56?3:i<66?4:5;
+    const n=i>=70?i-37:i-[0,0,9,41,56,66][cat]+1;
     const id=keys[cat]+' '+String(n).padStart(2,'0');
     const trade=cat===1?node.getAttribute('aria-label'):node.querySelector('.us-label').textContent.split('/').pop().trim();
     const title=i===4?"Kashmir Highway estimate comparison":node.querySelector('h3').textContent;
@@ -117,7 +160,7 @@
     get('.markets').append(b);
     return b;
   });
-  const tradesList=['',...new Set(items.filter(x=>x.cat===2).map(x=>x.trade))];
+  const tradesList=['','New samples',...new Set(items.filter(x=>x.cat===2).map(x=>x.trade))];
   const tradeButtons=tradesList.map(name=>{
     const b=document.createElement('button');
     b.type='button';b.textContent=name||'All trades';
@@ -135,7 +178,7 @@
     button.querySelector('.summary').textContent=x.description;
     const spec=button.querySelector('.spec');
     const measure={10:'EA',13:'EA',18:'EA',30:'Linear feet'};
-    spec.textContent=x.cat===1?'BOQ worksheet':x.cat===5?'Bar bending schedule':/drawing/i.test(x.trade)?'Drawing excerpt':'Quantity takeoff';
+    spec.textContent=i>=70?'Marked takeoff':x.cat===1?'BOQ worksheet':x.cat===5?'Bar bending schedule':/drawing/i.test(x.trade)?'Drawing excerpt':'Quantity takeoff';
     if(measure[i])spec.textContent+=' / '+measure[i];
     button.onclick=()=>open(i,button);
     const extra=el.lastChild;
@@ -152,7 +195,7 @@
     const isFeatured=category===-1&&!q;
     results=isFeatured?featured:items.map((x,i)=>i).filter(i=>{
       const x=items[i];
-      return (category<=0||x.cat===category||(category===6&&x.cat>=3))&&(!trade||trade===x.trade)&&q.split(' ').every(word=>x.text.includes(word));
+      return (category<=0||x.cat===category||(category===6&&x.cat>=3))&&(!trade||trade===x.trade||(trade==='New samples'&&i>=70))&&q.split(' ').every(word=>x.text.includes(word));
     });
     buttons.forEach((b,i)=>toggle(b,!isFeatured&&i===Math.max(0,category)));
     trades.hidden=category!==2;
@@ -163,9 +206,9 @@
   }
   function updateCount(){
     const count=grid.children.length;
-    get('[role=status]').textContent=!results.length?'No matches. Try another term or reset.':'Showing '+count+' of '+(category<0&&!input.value.trim()?70:results.length);
+    get('[role=status]').textContent=!results.length?'No matches. Try another term or reset.':'Showing '+count+' of '+(category<0&&!input.value.trim()?items.length:results.length);
     more.hidden=count>=results.length && !(category<0&&!input.value.trim());
-    more.textContent=category<0&&!input.value.trim()?'Browse all 70 samples':'Load more ('+(results.length-count)+' left)';
+    more.textContent=category<0&&!input.value.trim()?'Browse all 111 samples':'Load more ('+(results.length-count)+' left)';
   }
   more.onclick=()=>{
     const start=grid.children.length;
@@ -229,11 +272,15 @@
     if(!hash||hash==='categories'||hash==='main')return;
     const sheet=panels.findIndex(p=>p.id===hash);
     if(sheet>=0){category=1;trade='';input.value='';render();table(sheet);return;}
+    if(hash==='new-usa'){
+      category=2;limit=12;trade='New samples';input.value='';book.hidden=true;
+      render();gallery.scrollIntoView();return;
+    }
     const targets={'usa-samples':2,'other-samples':6,'trade-1':3,'trade-16':4,'trade-26':5};
     const index=items.findIndex(x=>x.node.id===hash);
     const cat=targets[hash]||items[index]?.cat;
     if(!cat)return;
-    category=cat;limit=70;trade='';input.value='';book.hidden=true;render();
+    category=cat;limit=items.length;trade='';input.value='';book.hidden=true;render();
     (index>=0?grid.children[results.indexOf(index)]:gallery).scrollIntoView();
   }
   source.forEach(n=>n.hidden=true);

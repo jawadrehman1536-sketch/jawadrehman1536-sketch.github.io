@@ -33,7 +33,7 @@
     const title = embedded ? 'USA takeoff samples' : document.querySelector('main h1').textContent.trim();
     if (source === 'us-samples' || other) {
       const trade = panel.querySelector('.us-label').textContent.split('/').pop().trim();
-      const type = /drawing|schedule/i.test(trade) ? trade : 'Takeoff sheet';
+      const type = source==='us-samples' && i>=32 ? trade+' markup' : /drawing|schedule/i.test(trade) ? trade : 'Takeoff sheet';
       return [other ? 'Civil, landscape and steel' : title, tab+' · '+type, ''];
     }
     return [title,tab+' · Worksheet excerpt',source==='nijaat-square-kabul' && i===0 ? catalog[5][2] : ''];

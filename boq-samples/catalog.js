@@ -105,13 +105,13 @@
   one('.page-head').after(nav);
   const input = nav.querySelector('input');
   const filters = nav.querySelector('.sample-filters');
-  const choices = usa ? [...new Set(items.map(x=>x.trade))] : groups.map(g=>g.name);
+  const choices = usa ? ['New samples',...new Set(items.map(x=>x.trade))] : groups.map(g=>g.name);
   const expanded = new Set();
   let active = 'All';
   const buttons = ['All',...choices].map(name => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    const count = name==='All' ? items.length : usa ? items.filter(x=>x.trade===name).length : groups.find(g=>g.name===name).items.length;
+    const count = name==='All' ? items.length : usa ? name==='New samples'?items.length-32:items.filter(x=>x.trade===name).length : groups.find(g=>g.name===name).items.length;
     btn.textContent = name+' '+count;
     btn.onclick = () => { active = name; if (name==='All') groups.forEach(g=>expanded.add(g.name)); update(); };
     filters.append(btn);
@@ -127,7 +127,7 @@
       if (row) hide(row,!compact);
       let first = -1, selected = false;
       items.forEach(({node,trade,text},i) => {
-        const match = (active==='All' || active===(usa ? trade : name)) && words.every(w=>text.includes(w));
+        const match = (active==='All' || active===(usa ? trade : name) || (usa && active==='New samples' && i>=32)) && words.every(w=>text.includes(w));
         hide(node,!match);
         node.classList.toggle('sample-later',!!compact && i>=limit);
         if (match && (!compact || i<limit)) visible++;
@@ -165,6 +165,10 @@
     }
   }
   window.addEventListener('hashchange',reveal);
+  if (usa && location.hash==='#new-usa') {
+    active='New samples';
+    nav.scrollIntoView();
+  }
   update();
   reveal();
 })();
