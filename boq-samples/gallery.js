@@ -173,7 +173,9 @@
     limit+=12;
     grid.append(...results.slice(start,limit).map(card));
     updateCount();
-    grid.children[start]?.firstChild.focus({preventScroll:true});
+    const firstNew=grid.children[start];
+    firstNew?.firstChild.focus({preventScroll:true});
+    firstNew?.scrollIntoView({block:'start'});
   };
   get('.sample-controls button').onclick=()=>choose(-1);
   input.oninput=()=>{book.hidden=true;limit=12;render();};

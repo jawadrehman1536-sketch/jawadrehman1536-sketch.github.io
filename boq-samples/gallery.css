@@ -54,3 +54,8 @@
 @media(max-height:480px){.viewer-actions{padding:2px}.viewer-actions a,.viewer-actions button{padding:7px 12px}}
 @media print{.portfolio{display:none}}
 .spec{font-size:13px;color:var(--soft);font-weight:600}
+
+/* Match the 1250-pixel bordered area in the original comparison viewer. */
+.open-sheet img[src$="/comparison.webp"]{
+  justify-self:center;width:auto;aspect-ratio:1250/1230;object-fit:cover;object-position:left top;
+}
