@@ -57,5 +57,5 @@
 
 /* Match the 1250-pixel bordered area in the original comparison viewer. */
 .open-sheet img[src$="/comparison.webp"]{
-  justify-self:center;width:auto;aspect-ratio:1250/1230;object-fit:cover;object-position:left top;
+  justify-self:center;width:auto;padding:0;border:0;aspect-ratio:1250/1230;object-fit:cover;object-position:left top;
 }
