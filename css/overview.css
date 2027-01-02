@@ -1,15 +1,8 @@
-.pg-home main>.sec:not(.intro){padding-block:clamp(38px,4vw,64px)}
-.pg-home main>.sec+.sec:not(.mist):not(.home-trace):not(.affiliations){padding-top:12px}
+.pg-home main>.sec:not(.intro,.orgs-sec,.intro + .sec){padding-block:clamp(38px,4vw,64px)}
+.pg-home main>.sec+.sec:not(.mist):not(.home-trace):not(.orgs-sec){padding-top:12px}
 .pg-home main>.intro{padding-bottom:clamp(38px,4vw,64px)}
-.pg-home .sec-head{margin-bottom:24px}
+.pg-home .sec-head:not(.intro + .sec .sec-head){margin-bottom:24px}
 .pg-home .intro .nums{margin-top:32px}
-.affiliations ul{list-style:none;padding:0;margin:26px 0 16px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 12px}
-.affiliations li{text-align:center;line-height:1.25}
-.affiliations .mark{display:block;height:54px;margin:0 auto 8px}
-.affiliations img{width:100%;height:100%;object-fit:contain}
-.affiliations b{display:block;font-size:16px}
-.affiliations li span:last-child,.affiliations p{color:var(--soft);font-size:14px}
-.affiliations p{max-width:none}
 .pg-home .selected-work .case dl{grid-template-rows:auto auto auto 1fr;margin-top:12px}
 .pg-home .selected-work .case dd{margin:2px 0 10px}
 @supports(grid-template-rows:subgrid){
@@ -25,24 +18,19 @@
 .pg-home .featured-bill .preview-btn{display:flex;flex-direction:column;width:100%;height:auto;padding:0 0 12px;gap:10px}
 .pg-home .featured-bill .preview-btn img{width:100%;height:clamp(155px,18vw,260px);object-fit:contain;background:white;border-bottom:3px solid var(--yel)}
 .pg-home main .sheets{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:900px){.affiliations ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:720px){
 .pg-home main .sheets,.pg-home .featured-bill .xl-panel{grid-template-columns:1fr}
 .pg-home .featured-bill .sheet-tools{grid-row:1}
 .pg-home .intro .nums{gap:18px 12px}
 .pg-home .intro .nums dd{font-size:32px}
 .pg-home .intro .nums dt{font-size:15px}
-.pg-home .sec-head{margin-bottom:18px;gap:14px}
+.pg-home .sec-head:not(.intro + .sec .sec-head){margin-bottom:18px;gap:14px}
 .pg-home .selected-work .cases{gap:26px}
 .pg-home .selected-work .case dd,.pg-home .selected-work .case dt{display:inline;font-size:16px;line-height:1.45}
 .pg-home .selected-work .case dt::after{content:": "}
 .pg-home .selected-work .case dd::after{display:block;content:"";height:8px}
 .pg-home .selected-work .case dl{display:block}
-.affiliations ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px}
-.affiliations .mark{height:42px}
-.affiliations b{font-size:14px}
-.affiliations li span:last-child{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
 .pg-home main .sheets figure{display:grid;grid-template-columns:38% 1fr;gap:14px;align-items:center}
 .pg-home main .sheets figcaption{margin:0;font-size:15px}
-.pg-home main .trio{gap:20px}
+.pg-home main .trio:not(.intro + .sec .trio){gap:20px}
 }
