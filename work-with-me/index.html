@@ -24,6 +24,7 @@
 
 <script src="/js/quote-service.js?v=ce497e81fe" defer></script>
 <link rel="stylesheet" href="/css/quote-service.css?v=f07a94b0dd">
+<script defer src="/js/sample-reference.js?v=1"></script>
 </head>
 <body class="pg-work-with-me">
 <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +45,7 @@
 <label>Your name <input name="name" required maxlength="120" autocomplete="name"></label>
 <label>Your email <input type="email" required name="email" maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
 <label>What do you need?
-<select name="service"><option>Quantity take-off</option><option data-service="boq">Priced BOQ</option><option>Rate analysis</option><option>Engineer's estimate / PC-I costing</option><option>Escalation / price adjustment</option><option>Estimate review</option><option data-service="materials">Material takeoffs</option><option data-service="buildings">Residential and commercial estimates</option><option data-service="earthwork">Earthwork, concrete and rebar</option><option data-service="tender">Tender estimating and BOQ pricing</option><option data-service="payments">Interim payment checks</option><option data-service="variations">Variations, claims and cost control</option><option data-service="civil">Civil quantity takeoff</option><option data-service="landscape">Landscape quantity takeoff</option><option data-service="steel">Reinforcement and steel takeoff</option><option>Other</option></select></label>
+<select name="service"><option data-service="quantity">Quantity take-off</option><option data-service="boq">Priced BOQ</option><option data-service="rate">Rate analysis</option><option data-service="pc1">Engineer's estimate / PC-I costing</option><option data-service="adjust">Escalation / price adjustment</option><option data-service="review">Estimate review</option><option data-service="materials">Material takeoffs</option><option data-service="buildings">Residential and commercial estimates</option><option data-service="earthwork">Earthwork, concrete and rebar</option><option data-service="tender">Tender estimating and BOQ pricing</option><option data-service="payments">Interim payment checks</option><option data-service="variations">Variations, claims and cost control</option><option data-service="civil">Civil quantity takeoff</option><option data-service="landscape">Landscape quantity takeoff</option><option data-service="steel">Reinforcement and steel takeoff</option><option>Other</option></select></label>
 <label>Link to your drawings <small>(optional) Google Drive, Dropbox or WeTransfer. Leave it out if they are confidential.</small><input type="url" name="drawings_link" maxlength="500" placeholder="https://"></label>
 <label>Message <textarea name="message" required minlength="10" maxlength="1500" placeholder="Project type, location, drawings available, deadline"></textarea></label>
 <p class="form-note">Your details go to Jawad via Web3Forms. Please leave out confidential information. <a href="/privacy/">Privacy</a></p>

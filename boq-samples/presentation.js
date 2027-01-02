@@ -119,7 +119,7 @@
     mode='manual';
     zoom(w,origin,target);
   }
-  const sampleTools = document.querySelector('script[src*="/boq-samples/catalog.js"]');
+  const sampleTools = document.querySelector('script[src*="/boq-samples/catalog.js"],script[src*="/boq-samples/gallery.js"]');
   function nearby(i, step) {
     do { i+=step; } while (panels[i]?.closest('.catalog-skip'));
     return i;
