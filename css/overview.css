@@ -1,9 +1,8 @@
-.pg-home main>.sec{padding-block:clamp(38px,4vw,64px)}
+.pg-home main>.sec:not(.intro){padding-block:clamp(38px,4vw,64px)}
 .pg-home main>.sec+.sec:not(.mist):not(.home-trace):not(.affiliations){padding-top:12px}
+.pg-home main>.intro{padding-bottom:clamp(38px,4vw,64px)}
 .pg-home .sec-head{margin-bottom:24px}
-.pg-home .intro-top{gap:clamp(22px,4vw,60px)}
 .pg-home .intro .nums{margin-top:32px}
-.pg-home .intro .intro-more{margin-top:20px}
 .affiliations ul{list-style:none;padding:0;margin:26px 0 16px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 12px}
 .affiliations li{text-align:center;line-height:1.25}
 .affiliations .mark{display:block;height:54px;margin:0 auto 8px}
@@ -30,8 +29,6 @@
 @media(max-width:720px){
 .pg-home main .sheets,.pg-home .featured-bill .xl-panel{grid-template-columns:1fr}
 .pg-home .featured-bill .sheet-tools{grid-row:1}
-.pg-home .intro-top .portrait{width:min(78%,270px);height:auto;justify-self:center}
-.pg-home .intro-top .statement{font-size:21px}
 .pg-home .intro .nums{gap:18px 12px}
 .pg-home .intro .nums dd{font-size:32px}
 .pg-home .intro .nums dt{font-size:15px}
