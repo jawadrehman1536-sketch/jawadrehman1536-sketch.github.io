@@ -1,5 +1,5 @@
-.pg-home main>.sec:not(.intro,.orgs-sec,.intro + .sec){padding-block:clamp(38px,4vw,64px)}
-.pg-home main>.sec+.sec:not(.mist):not(.home-trace):not(.orgs-sec){padding-top:12px}
+.pg-home main>.sec:not(.intro,.orgs-sec,.intro + .sec,:has(> .wrap.side)){padding-block:clamp(38px,4vw,64px)}
+.pg-home main>.sec+.sec:not(.mist):not(:has(> .wrap.side)):not(.orgs-sec){padding-top:12px}
 .pg-home main>.intro{padding-bottom:clamp(38px,4vw,64px)}
 .pg-home .sec-head:not(.intro + .sec .sec-head){margin-bottom:24px}
 .pg-home .intro .nums{margin-top:32px}
