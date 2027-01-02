@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,500..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="/css/site.css?v=2751acab63">
+<link rel="stylesheet" href="/css/site.css?v=overview1">
 <script src="/js/site.js?v=1704dc3680" defer fetchpriority="high"></script>
 
 <script src="/js/quote-service.js?v=ce497e81fe" defer></script>
@@ -30,11 +30,11 @@
 <header class="site-head"><div class="wrap">
 <a class="brand" href="/">Jawad Rehman<small>Construction Estimator &amp; Quantity Surveyor</small></a>
 <nav class="main-nav" aria-label="Main"><a href="/projects/">Projects</a><a href="/boq-samples/">BOQ samples</a><a href="/technical-portfolio/">Drawings</a><a href="/services/">Services</a><a href="/experience/">Experience</a><a href="/about/">About</a></nav>
-<div class="journeys-nav"><a class="btn hire" href="/hire-me/">Hire me</a><a class="btn" href="/work-with-me/">Work with me</a></div>
+<div class="journeys-nav"><a class="btn hire" href="/hire-me/">Hire me</a><a class="btn" href="/work-with-me/">Request a Quote</a></div>
 <button class="btn menu-btn" type="button" aria-expanded="false" aria-label="Menu">Menu</button>
 </div></header>
 <main id="main">
-<div class="page-head has photo"><div class="in"><div class="txt"><h1>Get a BOQ priced</h1><p class="lead">Tell me about the project. I reply to arrange the drawings.</p></div><div class="head-media photo"><img src="/video/mzd_river.webp" srcset="/img/s/mzd_river.webp 800w, /video/mzd_river.webp 1600w" sizes="100vw" width="1800" height="1100" alt="Road cut into a rock slope above a river near Muzaffarabad" fetchpriority="high"></div></div></div>
+<div class="page-head has photo"><div class="in"><div class="txt"><h1>Request a Construction Estimate</h1><p class="lead">Share your scope, project location and deadline for a quantity takeoff, BOQ or cost estimate.</p></div><div class="head-media photo"><img src="/video/mzd_river.webp" srcset="/img/s/mzd_river.webp 800w, /video/mzd_river.webp 1600w" sizes="100vw" width="1800" height="1100" alt="Road cut into a rock slope above a river near Muzaffarabad" fetchpriority="high"></div></div></div>
 <section class="sec"><div class="wrap split"><div><h2>What helps me price it</h2><ul class="big-list"><li>Drawings in PDF or DWG, with the drawing list</li><li>Specification or your BOQ format</li><li>Rate schedule: CSR, MRS, MES or your own rates</li><li>Your deadline</li></ul><p class="fine">Your drawings are used only for your job.</p>
 <p class="links"><a class="textlink" href="/files/BOQ-checklist.pdf" download>Full checklist (PDF)</a></p>
 <p class="links"><a class="textlink" href="/services/">What you get for each service</a><a class="textlink" href="/boq-samples/">See sample BOQs</a><a class="textlink" href="/us-samples/?v=32">32 USA samples</a></p></div><div class="form-card" id="quote"><p class="big">Email <a class="textlink" href="mailto:quotes@jawadrehman.work.gd">quotes@<wbr>jawadrehman.work.gd</a></p><form class="inquiry" hidden method="post" data-endpoint="https://api.web3forms.com/submit">
@@ -44,7 +44,7 @@
 <label>Your name <input name="name" required maxlength="120" autocomplete="name"></label>
 <label>Your email <input type="email" required name="email" maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
 <label>What do you need?
-<select name="service"><option>Quantity take-off</option><option>Priced BOQ</option><option>Rate analysis</option><option>Engineer's estimate / PC-I costing</option><option>Escalation / price adjustment</option><option>Estimate review</option><option data-service="materials">Material takeoffs</option><option data-service="buildings">Residential and commercial estimates</option><option data-service="earthwork">Earthwork, concrete and rebar</option><option data-service="tender">Tender estimating and BOQ pricing</option><option data-service="payments">Interim payment checks</option><option data-service="variations">Variations, claims and cost control</option><option>Other</option></select></label>
+<select name="service"><option>Quantity take-off</option><option data-service="boq">Priced BOQ</option><option>Rate analysis</option><option>Engineer's estimate / PC-I costing</option><option>Escalation / price adjustment</option><option>Estimate review</option><option data-service="materials">Material takeoffs</option><option data-service="buildings">Residential and commercial estimates</option><option data-service="earthwork">Earthwork, concrete and rebar</option><option data-service="tender">Tender estimating and BOQ pricing</option><option data-service="payments">Interim payment checks</option><option data-service="variations">Variations, claims and cost control</option><option data-service="civil">Civil quantity takeoff</option><option data-service="landscape">Landscape quantity takeoff</option><option data-service="steel">Reinforcement and steel takeoff</option><option>Other</option></select></label>
 <label>Link to your drawings <small>(optional) Google Drive, Dropbox or WeTransfer. Leave it out if they are confidential.</small><input type="url" name="drawings_link" maxlength="500" placeholder="https://"></label>
 <label>Message <textarea name="message" required minlength="10" maxlength="1500" placeholder="Project type, location, drawings available, deadline"></textarea></label>
 <p class="form-note">Your details go to Jawad via Web3Forms. Please leave out confidential information. <a href="/privacy/">Privacy</a></p>

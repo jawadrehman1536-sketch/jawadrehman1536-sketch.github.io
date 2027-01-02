@@ -438,3 +438,21 @@ html:has(.sheet-view[open]){overflow:hidden}
 @media(max-width:680px){.sheet-bar strong{width:100%;line-height:1.25}}
 @media print{.sheet-open,.sheet-view{display:none!important}}
 .prose + .deliver{margin-top:40px}
+@media(min-width:1041px) and (max-width:1199px){
+ .site-head .wrap{gap:14px}
+ .main-nav{gap:14px;font-size:14px}
+ .journeys-nav .btn{padding-inline:10px}
+}
+.drawing-find{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:18px;font-weight:600}
+.drawing-find input{font:400 16px var(--body);color:var(--ink);background:white;border:1px solid var(--soft);border-radius:4px;padding:12px;width:min(100%,360px);min-width:0}
+.sheets figure.draw-later,.draw-more[hidden]{display:none!important}
+.draw-more{display:block;margin:28px auto 0;cursor:pointer}
+.pg-work-with-me .page-head.photo .in{min-height:clamp(210px,32vh,360px);padding-block:32px}
+@media(max-width:720px){
+ .pg-work-with-me .page-head.photo .in{min-height:0;padding-block:26px}
+ .pg-work-with-me .page-head+.sec{padding-top:28px}
+}
+
+@media(max-width:720px){
+ .pg-work-with-me .split .form-card{order:-1;scroll-margin-top:84px}
+}
